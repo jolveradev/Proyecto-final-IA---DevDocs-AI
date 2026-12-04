@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Documentación descargada: sí se sube. La excepción evita que reglas generales
+# como build/ o var/ oculten carpetas de la documentación
+!data/docs/**
+# Restos provisionales de ingestion/descargar_docs.py
+data/docs/.nuevo-*
+data/docs/.anterior-*
+data/docs/*.tmp
