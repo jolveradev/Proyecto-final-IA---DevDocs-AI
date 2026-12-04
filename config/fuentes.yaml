@@ -1,0 +1,102 @@
+# Fuentes de documentación que descarga ingestion/descargar_docs.py
+#
+# technology : nombre de la tecnología; también es la carpeta en data/docs/
+# repo       : repositorio Git oficial
+# ref        : rama que se descarga
+# version    : versión que se guardará en los metadatos del RAG
+#              ("latest" = el sitio no publica una versión única; el commit
+#              exacto queda en data/docs/manifiesto.json)
+# paths      : carpetas a descargar, cada una con su document_type
+# extensions : tipos de archivo que se copian
+# root_files : (opcional) patrones de archivos sueltos en la raíz del repo
+# base_url   : inicio de la URL pública de la documentación
+# url_rule   : cómo se completa source_url (se aplicará en la etapa de limpieza)
+# license    : licencia del contenido, para dar atribución
+
+sources:
+  - technology: javascript
+    repo: https://github.com/mdn/content.git
+    ref: main
+    version: latest
+    paths:
+      - path: files/en-us/web/javascript/guide
+        document_type: guide
+      - path: files/en-us/web/javascript/reference
+        document_type: reference
+    extensions: [".md"]
+    base_url: https://developer.mozilla.org/en-US/docs/
+    url_rule: mdn_slug          # campo "slug" del encabezado
+    license: CC-BY-SA-2.5
+
+  - technology: typescript
+    repo: https://github.com/microsoft/TypeScript-Website.git
+    ref: v2
+    version: latest
+    paths:
+      - path: packages/documentation/copy/en
+        document_type: guide
+    extensions: [".md"]
+    base_url: https://www.typescriptlang.org
+    url_rule: ts_permalink      # campo "permalink" del encabezado
+    license: CC-BY-4.0
+
+  - technology: react
+    repo: https://github.com/reactjs/react.dev.git
+    ref: main
+    version: "19.3"             # entre comillas: es texto, no un número
+    paths:
+      - path: src/content/learn
+        document_type: guide
+      - path: src/content/reference/react
+        document_type: reference
+      - path: src/content/reference/react-dom    # createRoot, hydrateRoot, etc.
+        document_type: reference
+    extensions: [".md", ".mdx"]
+    base_url: https://react.dev/
+    url_rule: react_path        # ruta sin "src/content/" ni extensión
+    license: CC-BY-4.0
+
+  - technology: nodejs
+    repo: https://github.com/nodejs/node.git
+    ref: v26.x                  # rama LTS; "main" es código en desarrollo
+    version: "26"
+    paths:
+      - path: doc/api
+        document_type: api
+    extensions: [".md"]
+    base_url: https://nodejs.org/docs/latest-v26.x/api/
+    url_rule: node_filename     # nombre del archivo + ".html"
+    license: MIT
+
+  - technology: git
+    repo: https://github.com/progit/progit2.git
+    ref: main
+    version: "2"                # segunda edición del libro, no versión de Git
+    paths:
+      - path: book
+        document_type: book
+    extensions: [".asc"]        # AsciiDoc, no Markdown
+    # Los títulos de capítulo están en la raíz e incluyen las secciones de book/
+    root_files: ["ch*.asc", "A-*.asc", "B-*.asc", "C-*.asc"]
+    base_url: https://git-scm.com/book/en/v2
+    url_rule: progit_titles     # se arma con los títulos de capítulo y sección
+    license: CC-BY-NC-SA-3.0
+
+  - technology: docker
+    repo: https://github.com/docker/docs.git
+    ref: main
+    version: latest
+    # La referencia de la CLI (data/cli/) queda para una segunda fase
+    paths:
+      - path: content/manuals
+        document_type: guide
+      - path: content/reference
+        document_type: reference
+      # Fragmentos que otras páginas insertan con {{% include %}}; no son
+      # páginas propias: en la limpieza se insertan donde se usan
+      - path: content/includes
+        document_type: include
+    extensions: [".md"]
+    base_url: https://docs.docker.com/
+    url_rule: docker_path       # ruta sin "content/" ni "manuals/"
+    license: Apache-2.0
