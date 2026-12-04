@@ -4,11 +4,6 @@ El contenido de las subcarpetas de `data/docs/` **no es obra de este proyecto**
 y **no está cubierto por la licencia del repositorio**. Cada carpeta conserva la
 licencia de su fuente. Los textos de licencia están en `licencias/`.
 
-Cambios respecto al original: se copiaron solo algunas carpetas y los archivos de
-texto (sin imágenes ni código del sitio). El contenido de los archivos copiados no
-se modificó. El commit exacto y la fecha de cada descarga están en
-`manifiesto.json`.
-
 DevDocs AI es un proyecto universitario sin fines comerciales, sin afiliación ni
 respaldo de los autores de estas fuentes.
 

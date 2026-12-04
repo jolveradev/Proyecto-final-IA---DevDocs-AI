@@ -180,8 +180,6 @@ python ingestion/descargar_docs.py --all          # todas
 - Actualizar trae la versión más reciente de cada rama: revisa los cambios antes
   de subirlos.
 
-Pendiente: la referencia de la CLI de Docker no está incluida.
-
 ### Licencias de la documentación
 
 El contenido de `data/docs/` pertenece a sus autores y **no está cubierto por la
