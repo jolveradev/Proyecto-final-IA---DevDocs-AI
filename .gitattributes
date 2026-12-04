@@ -1,3 +1,4 @@
 # La documentación se guarda tal como viene del origen, sin que Git cambie
 # los saltos de línea (core.autocrlf)
 data/docs/** -text
+data/processed/** -text

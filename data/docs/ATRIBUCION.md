@@ -4,6 +4,11 @@ El contenido de las subcarpetas de `data/docs/` **no es obra de este proyecto**
 y **no está cubierto por la licencia del repositorio**. Cada carpeta conserva la
 licencia de su fuente. Los textos de licencia están en `licencias/`.
 
+Los archivos de `data/processed/` son versiones **modificadas** de esta
+documentación: se separó el encabezado, se quitaron las etiquetas y comentarios
+del sitio, se añadieron marcas como "Note:" y se cambió el formato de las anclas.
+Conservan la licencia de su fuente.
+
 DevDocs AI es un proyecto universitario sin fines comerciales, sin afiliación ni
 respaldo de los autores de estas fuentes.
 

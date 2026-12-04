@@ -180,6 +180,19 @@ python ingestion/descargar_docs.py --all          # todas
 - Actualizar trae la versión más reciente de cada rama: revisa los cambios antes
   de subirlos.
 
+### Limpieza
+
+Por ahora solo está implementada para React:
+
+```powershell
+python -m ingestion.limpiar
+```
+
+Genera `data/processed/react.jsonl`, con un documento por línea y los campos
+`technology`, `version`, `document_type`, `title`, `source_url`, `source_path` y
+`text`. Quita las etiquetas propias del sitio sin modificar los bloques de código.
+Los archivos de `data/docs/` no se alteran.
+
 ### Licencias de la documentación
 
 El contenido de `data/docs/` pertenece a sus autores y **no está cubierto por la
