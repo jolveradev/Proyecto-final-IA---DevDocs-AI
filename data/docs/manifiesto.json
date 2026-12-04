@@ -1,0 +1,109 @@
+[
+  {
+    "technology": "docker",
+    "repo": "https://github.com/docker/docs.git",
+    "ref": "main",
+    "paths": [
+      "content/manuals",
+      "content/reference",
+      "content/includes"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "8c7ac9f701a11587624e3701a364765a105281d2",
+    "downloaded_at": "2026-12-04T04:59:48+00:00",
+    "license": "Apache-2.0",
+    "files": 998
+  },
+  {
+    "technology": "git",
+    "repo": "https://github.com/progit/progit2.git",
+    "ref": "main",
+    "paths": [
+      "book"
+    ],
+    "extensions": [
+      ".asc"
+    ],
+    "root_files": [
+      "ch*.asc",
+      "A-*.asc",
+      "B-*.asc",
+      "C-*.asc"
+    ],
+    "commit": "a013e3230a1207cfa5ae94d28ba7d2021063c337",
+    "downloaded_at": "2026-12-04T04:59:35+00:00",
+    "license": "CC-BY-NC-SA-3.0",
+    "files": 104
+  },
+  {
+    "technology": "javascript",
+    "repo": "https://github.com/mdn/content.git",
+    "ref": "main",
+    "paths": [
+      "files/en-us/web/javascript/guide",
+      "files/en-us/web/javascript/reference"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "58d3bad21ea0eb40b041258dd92f3b14351594c5",
+    "downloaded_at": "2026-12-04T04:59:20+00:00",
+    "license": "CC-BY-SA-2.5",
+    "files": 1349
+  },
+  {
+    "technology": "nodejs",
+    "repo": "https://github.com/nodejs/node.git",
+    "ref": "v26.x",
+    "paths": [
+      "doc/api"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "531c5472f82e9c806506a2b9d42f7d28e3ad1b2e",
+    "downloaded_at": "2026-12-04T04:59:31+00:00",
+    "license": "MIT",
+    "files": 71
+  },
+  {
+    "technology": "react",
+    "repo": "https://github.com/reactjs/react.dev.git",
+    "ref": "main",
+    "paths": [
+      "src/content/learn",
+      "src/content/reference/react",
+      "src/content/reference/react-dom"
+    ],
+    "extensions": [
+      ".md",
+      ".mdx"
+    ],
+    "root_files": [],
+    "commit": "db4c455c987537e4f28a0ac10aa79f81e7756f05",
+    "downloaded_at": "2026-12-04T04:31:00+00:00",
+    "license": "CC-BY-4.0",
+    "files": 143
+  },
+  {
+    "technology": "typescript",
+    "repo": "https://github.com/microsoft/TypeScript-Website.git",
+    "ref": "v2",
+    "paths": [
+      "packages/documentation/copy/en"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "bfee36f956e2f15cc48b5a10516dfd857a1607ba",
+    "downloaded_at": "2026-12-04T04:59:59+00:00",
+    "license": "CC-BY-4.0",
+    "files": 133
+  }
+]

@@ -159,6 +159,37 @@ Requiere **Python 3.11 o superior** (probado con Python 3.13) y Git.
 
 ---
 
+## Documentación fuente
+
+La documentación ya está incluida en `data/docs/`: JavaScript, TypeScript, React,
+Node.js 26, Git (*Pro Git*) y Docker. No necesitas descargarla para usar el
+proyecto.
+
+Para actualizarla (requiere Git y el entorno virtual activo):
+
+```powershell
+python ingestion/descargar_docs.py react          # una fuente
+python ingestion/descargar_docs.py react nodejs   # varias
+python ingestion/descargar_docs.py --all          # todas
+```
+
+- Qué se descarga se define en `config/fuentes.yaml`.
+- El script usa `git sparse-checkout` para traer solo las carpetas elegidas.
+- Si la rama no cambió, la fuente se omite; `--force` obliga a descargarla.
+- `data/docs/manifiesto.json` registra el commit y la fecha de cada fuente.
+- Actualizar trae la versión más reciente de cada rama: revisa los cambios antes
+  de subirlos.
+
+Pendiente: la referencia de la CLI de Docker no está incluida.
+
+### Licencias de la documentación
+
+El contenido de `data/docs/` pertenece a sus autores y **no está cubierto por la
+licencia de este repositorio**. Consulta
+[data/docs/ATRIBUCION.md](data/docs/ATRIBUCION.md).
+
+---
+
 ## Equipo
 
 | Integrante | 
