@@ -182,16 +182,18 @@ python ingestion/descargar_docs.py --all          # todas
 
 ### Limpieza
 
-Por ahora solo está implementada para React:
+Implementada para React, TypeScript y Node.js:
 
 ```powershell
-python -m ingestion.limpiar
+python -m ingestion.limpiar react          # una o varias fuentes
+python -m ingestion.limpiar --all          # todas las que tienen limpieza
 ```
 
-Genera `data/processed/react.jsonl`, con un documento por línea y los campos
-`technology`, `version`, `document_type`, `title`, `source_url`, `source_path` y
-`text`. Quita las etiquetas propias del sitio sin modificar los bloques de código.
-Los archivos de `data/docs/` no se alteran.
+Genera `data/processed/<tecnología>.jsonl`, con un documento por línea y los
+campos `technology`, `version`, `document_type`, `title`, `source_url`,
+`source_path` y `text`. Quita las etiquetas propias de cada sitio y conserva los
+ejemplos de código; en TypeScript solo retira o traduce las instrucciones que el
+sitio usa dentro de ellos. Los archivos de `data/docs/` no se alteran.
 
 ### Licencias de la documentación
 

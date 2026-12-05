@@ -7,7 +7,10 @@ licencia de su fuente. Los textos de licencia están en `licencias/`.
 Los archivos de `data/processed/` son versiones **modificadas** de esta
 documentación: se separó el encabezado, se quitaron las etiquetas y comentarios
 del sitio, se añadieron marcas como "Note:" y se cambió el formato de las anclas.
-Conservan la licencia de su fuente.
+En TypeScript, además, las tablas y ejemplos en HTML se convirtieron a texto y se
+quitaron o tradujeron instrucciones para el sitio dentro de los ejemplos de
+código. En Node.js, los datos de versión se convirtieron en texto y se quitó la
+lista de definiciones de enlaces. Conservan la licencia de su fuente.
 
 DevDocs AI es un proyecto universitario sin fines comerciales, sin afiliación ni
 respaldo de los autores de estas fuentes.
