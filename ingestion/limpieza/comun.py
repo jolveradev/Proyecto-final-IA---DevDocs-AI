@@ -43,7 +43,8 @@ def split_front_matter(text: str) -> tuple[dict, str]:
         return {}, text
 
     # Buscamos la línea "---" que lo cierra
-    for number in range(2, len(lines) - 1):
+    # (puede ser la última línea del archivo, si no tiene texto después)
+    for number in range(2, len(lines)):
         if lines[number].rstrip(" \t") == "---":
             header_text = "\n".join(lines[1:number])  # lo de en medio
             body = "\n".join(lines[number + 1:])      # lo que va después

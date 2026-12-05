@@ -182,7 +182,7 @@ python ingestion/descargar_docs.py --all          # todas
 
 ### Limpieza
 
-Implementada para React, TypeScript y Node.js:
+Implementada para las seis fuentes:
 
 ```powershell
 python -m ingestion.limpiar react          # una o varias fuentes
@@ -194,6 +194,11 @@ campos `technology`, `version`, `document_type`, `title`, `source_url`,
 `source_path` y `text`. Quita las etiquetas propias de cada sitio y conserva los
 ejemplos de código; en TypeScript solo retira o traduce las instrucciones que el
 sitio usa dentro de ellos. Los archivos de `data/docs/` no se alteran.
+
+Pro Git se convierte de AsciiDoc a Markdown. En Docker, los valores globales del
+sitio están en `config/docker_params.yaml`: revísalos al actualizar esa fuente.
+No se incluyen las tablas de compatibilidad con navegadores de JavaScript ni los
+avisos de disponibilidad o suscripción de las páginas de Docker.
 
 ### Licencias de la documentación
 

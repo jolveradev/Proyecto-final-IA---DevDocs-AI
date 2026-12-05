@@ -10,7 +10,7 @@ from pathlib import Path
 
 # Reutilizamos la función que ya lee y valida config/fuentes.yaml
 from ingestion.descargar_docs import load_sources
-from ingestion.limpieza import nodejs, react, typescript
+from ingestion.limpieza import docker, git, javascript, nodejs, react, typescript
 from ingestion.limpieza.comun import write_jsonl
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent  # carpeta del proyecto
@@ -22,6 +22,9 @@ CLEANERS = {
     "react": react,
     "typescript": typescript,
     "nodejs": nodejs,
+    "javascript": javascript,
+    "docker": docker,
+    "git": git,
 }
 
 
@@ -40,11 +43,19 @@ def clean_source(source: dict) -> None:
 
     read_document = CLEANERS[technology].read_document
     results = [read_document(file, source, source_dir) for file in files]
-    # Un limpiador devuelve None cuando el archivo no es una página
-    documents = [document for document in results if document is not None]
-    skipped = len(results) - len(documents)
+    # Un limpiador devuelve: un documento, una lista de documentos (un capítulo
+    # con varias secciones) o None si el archivo no es una página
+    documents = []
+    skipped = 0
+    for result in results:
+        if result is None:
+            skipped += 1
+        elif isinstance(result, list):
+            documents.extend(result)
+        else:
+            documents.append(result)
     if skipped:
-        print(f"{technology}: {skipped} archivos omitidos por no ser páginas")
+        print(f"{technology}: {skipped} archivos no generan documento propio")
     write_jsonl(documents, output)
     print(f"{len(documents)} documentos guardados en {output}")
 

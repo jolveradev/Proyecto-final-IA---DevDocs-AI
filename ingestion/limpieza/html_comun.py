@@ -26,8 +26,8 @@ from ingestion.limpieza.comun import CODIGO_EN_FRASE, split_blocks, tidy_blank_l
 # Solo se borran estas etiquetas. Así no se confunden con tipos de TypeScript
 # escritos en una frase, como Array<string> o <T>.
 HTML_TAGS = (
-    "a|b|blockquote|br|caption|code|col|colgroup|details|div|em|h[1-6]|hr|i|img|"
-    "kbd|li|ol|p|pre|small|span|strong|sub|summary|sup|table|tbody|td|th|thead|tr|ul"
+    "a|b|blockquote|br|caption|code|col|colgroup|dd|details|div|dl|dt|em|h[1-6]|hr|i|img|"
+    "kbd|li|ol|p|pre|small|span|strong|sub|summary|sup|table|tbody|td|th|thead|tr|ul|var"
 )
 
 # <!-- comentario -->  (el código en una frase se reconoce primero y se respeta)
@@ -50,6 +50,9 @@ CODIGO_CORTO = re.compile(r"<code\b[^>]*>([^<\n]*)</code>")
 EJEMPLO_PRE = re.compile(r"(?:<code>\s*)?<pre\b[^>]*>(.*?)</pre>(?:\s*</code>)?", re.DOTALL)
 # <br>, <br/> o <br />
 SALTO = re.compile(r"<br\s*/?>")
+# Exponentes y subíndices:  2<sup>53</sup>.  Si solo se quitara la etiqueta
+# quedaría "253", que es un número distinto.
+EXPONENTE = re.compile(CODIGO_EN_FRASE + r"|<(?P<tipo>sup|sub)\b[^>]*>(?P<valor>[^<]*)</(?P=tipo)>")
 
 
 # =============================================================================
@@ -61,6 +64,18 @@ def keep_inline_code(encontrado: re.Match) -> str:
     if encontrado["codigo"]:
         return encontrado["codigo"]
     return ""
+
+
+def exponent_to_text(encontrado: re.Match) -> str:
+    """2<sup>53</sup> -> 2^53      x<sub>n</sub> -> x_n"""
+    if encontrado["codigo"]:
+        return encontrado["codigo"]
+    valor = encontrado["valor"]
+    if " " in valor:
+        valor = "(" + valor + ")"  # 2^(n - 1) no es lo mismo que 2^n - 1
+    if encontrado["tipo"] == "sup":
+        return "^" + valor
+    return "_" + valor
 
 
 def table_to_text(encontrado: re.Match) -> str:
@@ -132,6 +147,7 @@ def remove_indent_before_tags(texto: str) -> str:
 
 def clean_html(texto: str) -> str:
     """Quita el HTML de un trozo de texto que no contiene ejemplos <pre>."""
+    texto = EXPONENTE.sub(exponent_to_text, texto)  # antes de quitar etiquetas
     texto = CODIGO_CORTO.sub(r"`\1`", texto)      # \1 = lo que había dentro
     texto = TABLA.sub(table_to_text, texto)       # tablas -> filas de texto
     texto = remove_indent_before_tags(texto)
