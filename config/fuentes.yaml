@@ -77,7 +77,9 @@ sources:
         document_type: book
     extensions: [".asc"]        # AsciiDoc, no Markdown
     # Los títulos de capítulo están en la raíz e incluyen las secciones de book/
-    root_files: ["ch*.asc", "A-*.asc", "B-*.asc", "C-*.asc"]
+    # El último es un script de ejemplo (sin extensión) que un capítulo inserta
+    root_files: ["ch*.asc", "A-*.asc", "B-*.asc", "C-*.asc",
+                 "book/07-git-tools/git-credential-read-only"]
     base_url: https://git-scm.com/book/en/v2
     url_rule: progit_titles     # se arma con los títulos de capítulo y sección
     license: CC-BY-NC-SA-3.0

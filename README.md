@@ -180,6 +180,26 @@ python ingestion/descargar_docs.py --all          # todas
 - Actualizar trae la versión más reciente de cada rama: revisa los cambios antes
   de subirlos.
 
+### Limpieza
+
+Implementada para las seis fuentes:
+
+```powershell
+python -m ingestion.limpiar react          # una o varias fuentes
+python -m ingestion.limpiar --all          # todas las que tienen limpieza
+```
+
+Genera `data/processed/<tecnología>.jsonl`, con un documento por línea y los
+campos `technology`, `version`, `document_type`, `title`, `source_url`,
+`source_path` y `text`. Quita las etiquetas propias de cada sitio y conserva los
+ejemplos de código; en TypeScript solo retira o traduce las instrucciones que el
+sitio usa dentro de ellos. Los archivos de `data/docs/` no se alteran.
+
+Pro Git se convierte de AsciiDoc a Markdown. En Docker, los valores globales del
+sitio están en `config/docker_params.yaml`: revísalos al actualizar esa fuente.
+No se incluyen las tablas de compatibilidad con navegadores de JavaScript ni los
+avisos de disponibilidad o suscripción de las páginas de Docker.
+
 ### Licencias de la documentación
 
 El contenido de `data/docs/` pertenece a sus autores y **no está cubierto por la

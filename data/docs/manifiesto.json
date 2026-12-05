@@ -31,12 +31,13 @@
       "ch*.asc",
       "A-*.asc",
       "B-*.asc",
-      "C-*.asc"
+      "C-*.asc",
+      "book/07-git-tools/git-credential-read-only"
     ],
     "commit": "a013e3230a1207cfa5ae94d28ba7d2021063c337",
-    "downloaded_at": "2026-12-04T04:59:35+00:00",
+    "downloaded_at": "2026-12-05T04:46:07+00:00",
     "license": "CC-BY-NC-SA-3.0",
-    "files": 104
+    "files": 105
   },
   {
     "technology": "javascript",
