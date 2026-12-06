@@ -11,7 +11,8 @@ from pathlib import Path
 # Reutilizamos la función que ya lee y valida config/fuentes.yaml
 from ingestion.descargar_docs import load_sources
 from ingestion.limpieza import (
-    docker, fastapi, git, javascript, nodejs, openapi, react, typescript,
+    django, docker, fastapi, flask, git, javascript,
+    nodejs, openapi, python, react, sqlalchemy, typescript,
 )
 from ingestion.limpieza.comun import write_jsonl
 
@@ -29,6 +30,10 @@ CLEANERS = {
     "git": git,
     "fastapi": fastapi,
     "openapi": openapi,
+    "python": python,
+    "flask": flask,
+    "django": django,
+    "sqlalchemy": sqlalchemy,
 }
 
 

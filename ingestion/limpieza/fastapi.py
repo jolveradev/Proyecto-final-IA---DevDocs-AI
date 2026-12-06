@@ -108,9 +108,20 @@ def expand_code_includes(text: str, source_dir: Path) -> str:
 
 
 def clean_mkdocs_lines(prose: str) -> str:
-    """Convierte bloques /// y normaliza anclas de títulos en la prosa."""
+    """Convierte bloques ///, quita directivas ::: de mkdocstrings y normaliza anclas."""
     lines = []
+    skip_mkdocstrings = False
+
     for line in prose.split("\n"):
+        if skip_mkdocstrings:
+            if line.strip() == "" or line.startswith((" ", "\t")):
+                continue
+            skip_mkdocstrings = False
+
+        if line.lstrip().startswith(":::"):
+            skip_mkdocstrings = True
+            continue
+
         if BLOCK_END.match(line):
             continue
 
@@ -180,7 +191,10 @@ def read_document(file: Path, source: dict, source_dir: Path) -> dict | None:
     text = clean_text(body, source_dir)
     if not text:
         return None
-
+    doc_type = get_document_type(source, relative_path)
+    if doc_type == "reference" and ":::" in body and len(text) < 400:
+        return None
+    
     return {
         "technology": source["technology"],
         "version": source["version"],
