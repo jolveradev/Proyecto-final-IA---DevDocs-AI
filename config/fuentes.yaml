@@ -103,7 +103,7 @@ sources:
     url_rule: docker_path       # ruta sin "content/" ni "manuals/"
     license: Apache-2.0
     
-   - technology: fastapi
+  - technology: fastapi
     repo: https://github.com/fastapi/fastapi.git
     ref: master
     version: latest
