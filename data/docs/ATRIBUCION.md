@@ -18,6 +18,7 @@ convirtieron a texto o se quitaron y los tokens de ejemplo de Swarm se
 reemplazaron por un marcador. Pro Git se convirtió de AsciiDoc a Markdown y se
 dividió por secciones. Las versiones modificadas conservan la licencia de su
 fuente.
+En FastAPI se insertaron los ejemplos de código desde docs_src/, se quitaron bloques de mkdocstrings y se convirtieron las directivas de MkDocs. En OpenAPI se conservó únicamente la especificación 3.1.2 sin su tabla de contenidos inicial. Python, Flask, Django y SQLAlchemy se convirtieron de reStructuredText/Sphinx a Markdown limpio.
 
 DevDocs AI es un proyecto universitario sin fines comerciales, sin afiliación ni
 respaldo de los autores de estas fuentes.
@@ -30,3 +31,9 @@ respaldo de los autores de estas fuentes.
 | `nodejs/` | Node.js API Documentation, por Node.js contributors | [nodejs/node](https://github.com/nodejs/node) | MIT y avisos incluidos en `licencias/nodejs-LICENSE` |
 | `git/` | *Pro Git*, 2.ª edición, por Scott Chacon y Ben Straub | [progit/progit2](https://github.com/progit/progit2) | [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) (no comercial) |
 | `docker/` | Docker Documentation, por Docker, Inc. y colaboradores | [docker/docs](https://github.com/docker/docs) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `fastapi/` | FastAPI Documentation, por Sebastián Ramírez y colaboradores | [fastapi/fastapi](https://github.com/fastapi/fastapi) | MIT (ver `licencias/fastapi-LICENSE`) |
+| `openapi/` | OpenAPI Specification 3.1.2, por OpenAPI Initiative | [OAI/OpenAPI-Specification](https://github.com/OAI/OpenAPI-Specification) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) (ver `licencias/openapi-LICENSE`) |
+| `python/` | Python 3.13 Documentation, por Python Software Foundation | [python/cpython](https://github.com/python/cpython) | PSF-2.0 (ver `licencias/python-LICENSE`) |
+| `flask/` | Flask Documentation, por Pallets | [pallets/flask](https://github.com/pallets/flask) | BSD-3-Clause (ver `licencias/flask-LICENSE`) |
+| `django/` | Django 5.2 Documentation, por Django Software Foundation | [django/django](https://github.com/django/django) | BSD-3-Clause (ver `licencias/django-LICENSE`) |
+| `sqlalchemy/` | SQLAlchemy 2.0 Documentation, por SQLAlchemy authors | [sqlalchemy/sqlalchemy](https://github.com/sqlalchemy/sqlalchemy) | MIT (ver `licencias/sqlalchemy-LICENSE`) |
