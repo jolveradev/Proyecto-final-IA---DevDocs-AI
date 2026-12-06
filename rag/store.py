@@ -53,6 +53,8 @@ def existing_ids(ids: list[str]) -> set[str]:
 
     Sirve para no volver a pedir embeddings (que gastan cuota) de lo ya hecho.
     """
+    if not ids:
+        return set()
     # include=[] = solo queremos los identificadores, no los textos ni vectores
     found = get_collection().get(ids=ids, include=[])
     return set(found["ids"])

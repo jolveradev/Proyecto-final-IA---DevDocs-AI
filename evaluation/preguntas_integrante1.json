@@ -1,0 +1,100 @@
+[
+  {
+    "id": "py-1",
+    "technology": "python",
+    "in_domain": true,
+    "question": "¿Cómo se manejan excepciones con try y except en Python?",
+    "expected_source_hint": "tutorial/errors.html"
+  },
+  {
+    "id": "py-2",
+    "technology": "python",
+    "in_domain": true,
+    "question": "¿Cómo se definen listas por comprensión (list comprehensions) en Python?",
+    "expected_source_hint": "tutorial/datastructures.html"
+  },
+  {
+    "id": "fa-1",
+    "technology": "fastapi",
+    "in_domain": true,
+    "question": "¿Cómo funciona la inyección de dependencias con Depends en FastAPI?",
+    "expected_source_hint": "tutorial/dependencies/"
+  },
+  {
+    "id": "fa-2",
+    "technology": "fastapi",
+    "in_domain": true,
+    "question": "¿Cómo se valida el cuerpo de una petición usando modelos de Pydantic en FastAPI?",
+    "expected_source_hint": "tutorial/body/"
+  },
+  {
+    "id": "fl-1",
+    "technology": "flask",
+    "in_domain": true,
+    "question": "¿Cómo se organizan rutas modulares usando Blueprints en Flask?",
+    "expected_source_hint": "blueprints.html"
+  },
+  {
+    "id": "fl-2",
+    "technology": "flask",
+    "in_domain": true,
+    "question": "¿Cómo se manejan los métodos HTTP GET y POST en una ruta de Flask?",
+    "expected_source_hint": "quickstart.html"
+  },
+  {
+    "id": "dj-1",
+    "technology": "django",
+    "in_domain": true,
+    "question": "¿Cómo se crean y ejecutan consultas con QuerySets en el ORM de Django?",
+    "expected_source_hint": "topics/db/queries/"
+  },
+  {
+    "id": "dj-2",
+    "technology": "django",
+    "in_domain": true,
+    "question": "¿Cómo funciona y cómo se escribe un middleware personalizado en Django?",
+    "expected_source_hint": "topics/http/middleware/"
+  },
+  {
+    "id": "sq-1",
+    "technology": "sqlalchemy",
+    "in_domain": true,
+    "question": "¿Cómo se crea un Engine y se establece conectividad en SQLAlchemy 2.0?",
+    "expected_source_hint": "tutorial/engine.html"
+  },
+  {
+    "id": "sq-2",
+    "technology": "sqlalchemy",
+    "in_domain": true,
+    "question": "¿Cómo se usa Session para insertar y consultar objetos ORM en SQLAlchemy?",
+    "expected_source_hint": "orm/session_basics.html"
+  },
+  {
+    "id": "oa-1",
+    "technology": "openapi",
+    "in_domain": true,
+    "question": "¿Qué campos obligatorios tiene el objeto raíz de un documento OpenAPI 3.1?",
+    "expected_source_hint": "v3.1.2.html"
+  },
+  {
+    "id": "oa-2",
+    "technology": "openapi",
+    "in_domain": true,
+    "question": "¿Para qué sirve la sección components y schemas en OpenAPI?",
+    "expected_source_hint": "v3.1.2.html"
+  },
+  {
+    "id": "ood-1",
+    "technology": null,
+    "in_domain": false,
+    "question": "¿Cómo preparar cochinita pibil tradicional en horno de tierra?",
+    "expected_source_hint": null
+  },
+  {
+    "id": "ood-2",
+    "technology": "fastapi",
+    "in_domain": false,
+    "question": "¿Cómo configurar el motor de físicas PhysX en Unreal Engine 5?",
+    "expected_source_hint": null
+  }
+]
