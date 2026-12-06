@@ -102,3 +102,89 @@ sources:
     base_url: https://docs.docker.com/
     url_rule: docker_path       # ruta sin "content/" ni "manuals/"
     license: Apache-2.0
+
+  - technology: fastapi
+    repo: https://github.com/fastapi/fastapi.git
+    ref: master
+    version: latest
+    paths:
+      - path: docs/en/docs/tutorial
+        document_type: guide
+      - path: docs/en/docs/reference
+        document_type: reference
+      # Ejemplos de código que los .md insertan con {* ../../docs_src/... *};
+      # igual que content/includes en Docker, no generan documento propio
+      - path: docs_src
+        document_type: include
+    extensions: [".md", ".py"]
+    base_url: https://fastapi.tiangolo.com/
+    url_rule: fastapi_path      # ruta sin "docs/en/docs/" ni ".md"
+    license: MIT
+
+  - technology: openapi
+    repo: https://github.com/OAI/OpenAPI-Specification.git
+    ref: main
+    version: "3.1"
+    paths:
+      - path: versions
+        document_type: reference
+    extensions: [".md"]
+    base_url: https://spec.openapis.org/oas/
+    url_rule: openapi_version   # solo se conservará la especificación 3.1.x al limpiar
+    license: Apache-2.0
+
+  - technology: python
+    repo: https://github.com/python/cpython.git
+    ref: "3.13"
+    version: "3.13"
+    paths:
+      - path: Doc/tutorial
+        document_type: guide
+      - path: Doc/reference
+        document_type: reference
+    extensions: [".rst"]
+    base_url: https://docs.python.org/3.13/
+    url_rule: sphinx_html       # ruta sin "Doc/" y ".rst" -> ".html"
+    license: PSF-2.0
+
+  - technology: flask
+    repo: https://github.com/pallets/flask.git
+    ref: main
+    version: latest
+    paths:
+      - path: docs
+        document_type: guide
+    extensions: [".rst"]
+    base_url: https://flask.palletsprojects.com/en/stable/
+    url_rule: sphinx_html       # ruta sin "docs/" y ".rst" -> ".html"
+    license: BSD-3-Clause
+
+  - technology: django
+    repo: https://github.com/django/django.git
+    ref: stable/5.2.x
+    version: "5.2"
+    paths:
+      - path: docs/intro
+        document_type: guide
+      - path: docs/topics
+        document_type: guide
+      - path: docs/ref/contrib/admin
+        document_type: reference
+    extensions: [".rst"]
+    base_url: https://docs.djangoproject.com/en/5.2/
+    url_rule: django_path       # ruta sin "docs/" ni ".rst", terminada en "/"
+    license: BSD-3-Clause
+
+  - technology: sqlalchemy
+    repo: https://github.com/sqlalchemy/sqlalchemy.git
+    ref: rel_2_0
+    version: "2.0"
+    paths:
+      - path: doc/build/tutorial
+        document_type: guide
+      - path: doc/build/orm
+        document_type: reference
+    extensions: [".rst"]
+    base_url: https://docs.sqlalchemy.org/en/20/
+    url_rule: sphinx_html       # ruta sin "doc/build/" y ".rst" -> ".html"
+    license: MIT
