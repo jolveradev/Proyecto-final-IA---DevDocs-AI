@@ -224,6 +224,20 @@ Genera `data/chunks/<tecnología>.jsonl` (16 027 chunks en total) con los campos
 
 Los tamaños se pueden cambiar con `--target`, `--max` y `--overlap`.
 
+### Embeddings e indexación (ChromaDB)
+
+Calcula los embeddings con `gemini-embedding-001` y guarda los chunks en
+`chroma/` (no se sube a GitHub). Requiere la clave `GOOGLE_API_KEY` en `.env`:
+
+```powershell
+python -m ingestion.indexar javascript --type guide    # unos 15 minutos
+python -m ingestion.buscar "¿Qué es un closure?"       # prueba la búsqueda
+```
+
+Repetir el comando es seguro: salta los chunks que ya están guardados. La API, la
+generación con Gemini y la interfaz Streamlit siguen pendientes; el estado y las
+instrucciones para continuar están en [rag/README.md](rag/README.md).
+
 ### Licencias de la documentación
 
 El contenido de `data/docs/` pertenece a sus autores y **no está cubierto por la
