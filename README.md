@@ -200,6 +200,30 @@ sitio están en `config/docker_params.yaml`: revísalos al actualizar esa fuente
 No se incluyen las tablas de compatibilidad con navegadores de JavaScript ni los
 avisos de disponibilidad o suscripción de las páginas de Docker.
 
+### Chunking
+
+Divide los documentos limpios en fragmentos (*chunks*) para los embeddings:
+
+```powershell
+python -m ingestion.fragmentar git          # una o varias fuentes
+python -m ingestion.fragmentar --all        # todas las de data/processed/
+```
+
+Genera `data/chunks/<tecnología>.jsonl` (16 027 chunks en total) con los campos
+`chunk_id`, `chunk_index`, `technology`, `version`, `document_type`, `title`,
+`section`, `source_url`, `source_path` y `text`. La lógica está en
+`rag/chunking.py`:
+
+- Corta por títulos y guarda la ruta en `section` (por ejemplo, `Instalar > Linux`).
+- Apunta a 1800 caracteres por chunk, con un máximo de 2500 (el modelo
+  `gemini-embedding-001` admite 2048 tokens).
+- No parte los bloques de código; si uno supera el máximo, cada parte lleva su
+  propia cerca de apertura y de cierre.
+- Repite unos 300 caracteres entre chunks consecutivos de una misma sección.
+- Las secciones de menos de 900 caracteres se unen con su vecina.
+
+Los tamaños se pueden cambiar con `--target`, `--max` y `--overlap`.
+
 ### Licencias de la documentación
 
 El contenido de `data/docs/` pertenece a sus autores y **no está cubierto por la

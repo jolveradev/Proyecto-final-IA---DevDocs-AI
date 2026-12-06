@@ -4,8 +4,8 @@ El contenido de las subcarpetas de `data/docs/` **no es obra de este proyecto**
 y **no está cubierto por la licencia del repositorio**. Cada carpeta conserva la
 licencia de su fuente. Los textos de licencia están en `licencias/`.
 
-Los archivos de `data/processed/` son versiones **modificadas** de esta
-documentación: se separó el encabezado, se quitaron las etiquetas y comentarios
+Los archivos de `data/processed/` y `data/chunks/` son versiones **modificadas**
+de esta documentación (los segundos, además, divididos en fragmentos): se separó el encabezado, se quitaron las etiquetas y comentarios
 del sitio, se añadieron marcas como "Note:" y se cambió el formato de las anclas.
 En TypeScript, además, las tablas y ejemplos en HTML se convirtieron a texto y se
 quitaron o tradujeron instrucciones para el sitio dentro de los ejemplos de
