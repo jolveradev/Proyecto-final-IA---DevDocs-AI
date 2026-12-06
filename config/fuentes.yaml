@@ -152,7 +152,7 @@ sources:
     ref: main
     version: latest
     paths:
-      - path: docs
+      - path: doc
         document_type: guide
     extensions: [".rst"]
     base_url: https://flask.palletsprojects.com/en/stable/
