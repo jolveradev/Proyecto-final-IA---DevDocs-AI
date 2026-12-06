@@ -10,7 +10,9 @@ from pathlib import Path
 
 # Reutilizamos la función que ya lee y valida config/fuentes.yaml
 from ingestion.descargar_docs import load_sources
-from ingestion.limpieza import docker, git, javascript, nodejs, react, typescript
+from ingestion.limpieza import (
+    docker, fastapi, git, javascript, nodejs, openapi, react, typescript,
+)
 from ingestion.limpieza.comun import write_jsonl
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent  # carpeta del proyecto
@@ -25,6 +27,8 @@ CLEANERS = {
     "javascript": javascript,
     "docker": docker,
     "git": git,
+    "fastapi": fastapi,
+    "openapi": openapi,
 }
 
 

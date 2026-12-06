@@ -1,5 +1,23 @@
 [
   {
+    "technology": "django",
+    "repo": "https://github.com/django/django.git",
+    "ref": "stable/5.2.x",
+    "paths": [
+      "docs/intro",
+      "docs/topics",
+      "docs/ref/contrib/admin"
+    ],
+    "extensions": [
+      ".txt"
+    ],
+    "root_files": [],
+    "commit": "f38c858cdb3cb15fc47d1cde5ead505d30f01f6b",
+    "downloaded_at": "2026-12-06T22:16:15+00:00",
+    "license": "BSD-3-Clause",
+    "files": 86
+  },
+  {
     "technology": "docker",
     "repo": "https://github.com/docker/docs.git",
     "ref": "main",
