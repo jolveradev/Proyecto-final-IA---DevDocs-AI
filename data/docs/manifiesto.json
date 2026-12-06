@@ -18,6 +18,41 @@
     "files": 998
   },
   {
+    "technology": "fastapi",
+    "repo": "https://github.com/fastapi/fastapi.git",
+    "ref": "master",
+    "paths": [
+      "docs/en/docs/tutorial",
+      "docs/en/docs/reference",
+      "docs_src"
+    ],
+    "extensions": [
+      ".md",
+      ".py"
+    ],
+    "root_files": [],
+    "commit": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+    "downloaded_at": "2026-12-06T22:07:18+00:00",
+    "license": "MIT",
+    "files": 562
+  },
+  {
+    "technology": "flask",
+    "repo": "https://github.com/pallets/flask.git",
+    "ref": "main",
+    "paths": [
+      "docs"
+    ],
+    "extensions": [
+      ".rst"
+    ],
+    "root_files": [],
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "downloaded_at": "2026-12-06T22:07:29+00:00",
+    "license": "BSD-3-Clause",
+    "files": 76
+  },
+  {
     "technology": "git",
     "repo": "https://github.com/progit/progit2.git",
     "ref": "main",
@@ -73,6 +108,39 @@
     "files": 71
   },
   {
+    "technology": "openapi",
+    "repo": "https://github.com/OAI/OpenAPI-Specification.git",
+    "ref": "main",
+    "paths": [
+      "versions"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "4f86429f134f7e48b6351563549b4502fc69de52",
+    "downloaded_at": "2026-12-06T22:07:21+00:00",
+    "license": "Apache-2.0",
+    "files": 23
+  },
+  {
+    "technology": "python",
+    "repo": "https://github.com/python/cpython.git",
+    "ref": "3.13",
+    "paths": [
+      "Doc/tutorial",
+      "Doc/reference"
+    ],
+    "extensions": [
+      ".rst"
+    ],
+    "root_files": [],
+    "commit": "e82a65ade532d4204e9c507e462dbcce8815fb93",
+    "downloaded_at": "2026-12-06T22:07:26+00:00",
+    "license": "PSF-2.0",
+    "files": 28
+  },
+  {
     "technology": "react",
     "repo": "https://github.com/reactjs/react.dev.git",
     "ref": "main",
@@ -90,6 +158,23 @@
     "downloaded_at": "2026-12-04T04:31:00+00:00",
     "license": "CC-BY-4.0",
     "files": 143
+  },
+  {
+    "technology": "sqlalchemy",
+    "repo": "https://github.com/sqlalchemy/sqlalchemy.git",
+    "ref": "rel_2_0",
+    "paths": [
+      "doc/build/tutorial",
+      "doc/build/orm"
+    ],
+    "extensions": [
+      ".rst"
+    ],
+    "root_files": [],
+    "commit": "b1ed65e4cb83aba7a777737f012f5ff903652ca4",
+    "downloaded_at": "2026-12-06T22:07:37+00:00",
+    "license": "MIT",
+    "files": 99
   },
   {
     "technology": "typescript",

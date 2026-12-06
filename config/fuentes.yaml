@@ -170,7 +170,7 @@ sources:
         document_type: guide
       - path: docs/ref/contrib/admin
         document_type: reference
-    extensions: [".rst"]
+    extensions: [".txt"]
     base_url: https://docs.djangoproject.com/en/5.2/
     url_rule: django_path       # ruta sin "docs/" ni ".rst", terminada en "/"
     license: BSD-3-Clause
