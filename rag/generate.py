@@ -13,7 +13,7 @@ from google.genai import errors, types
 
 from rag.embed import get_client
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MIN_SCORE = 0.65
 
 ABSTAIN_MESSAGE = (
