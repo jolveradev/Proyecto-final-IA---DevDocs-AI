@@ -1,0 +1,85 @@
+---
+acl_categories:
+- '@topk'
+- '@read'
+- '@slow'
+arguments:
+- name: key
+  type: key
+- multiple: true
+  name: item
+  type: string
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+compatibility:
+  software:
+    general: supported
+  cloud:
+    pro: supported
+    essentials: supported
+complexity: O(n) where n is the number of items
+description: Checks whether one or more items are in a sketch
+group: topk
+hidden: false
+linkTitle: TOPK.QUERY
+module: Bloom
+railroad_diagram: /images/railroad/topk.query.svg
+since: 2.0.0
+stack_path: docs/data-types/probabilistic
+summary: Checks whether one or more items are in a sketch
+syntax_fmt: TOPK.QUERY key item [item ...]
+title: TOPK.QUERY
+---
+Checks whether one or more items are one of the Top-K items.
+
+## Required arguments
+
+<details open><summary><code>key</code></summary>
+
+the name of the sketch.
+
+</details>
+
+<details open><summary><code>item [item ...]</code></summary>
+
+the items to be queried.
+
+</details>
+
+## Examples
+
+```
+redis> TOPK.QUERY topk 42 nonexist
+1) (integer) 1
+2) (integer) 0
+```
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="topk-query-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+One of the following:
+
+* [Array](/content/develop/reference/protocol-spec.md#arrays) of [integer replies](/content/develop/reference/protocol-spec.md#integers): `1` if an item is in the Top-K or `0` otherwise.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: non-existant key or key of the incorrect type.
+
+-tab-sep-
+
+* [Array](/content/develop/reference/protocol-spec.md#arrays) of [boolean replies](/content/develop/reference/protocol-spec.md#booleans): `true` if an item is in the Top-K or `false` otherwise.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: non-existant key or key of the incorrect type.
+
+{{< /multitabs >}}

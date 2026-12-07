@@ -1,0 +1,77 @@
+.. _query-selectors-comparison:
+.. _query-comparison:
+
+====================================
+Comparison Query Predicate Operators
+====================================
+
+.. meta::
+   :description: Learn about the comparison query operators in MongoDB. The $eq, $gt, $gte, $in, $lt, $lte, $ne, and $nin operators filter documents based on value conditions.
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Comparison operators filter data with value comparisons such as less
+than and greater than.
+
+Inequality comparison operators (:query:`$gt`, :query:`$gte`,
+:query:`$lt`, and :query:`$lte`) use :ref:`type bracketing
+<type-bracketing>`, which means a comparison on a given BSON type
+matches only values of that type. Negations (:query:`$ne` and
+:query:`$nin`) don't use type bracketing, so they match values of any
+type.
+
+Unlike the query predicates, the inequality comparison :ref:`expressions
+<aggregation-comparison-operators>` (:expression:`$gt`,
+:expression:`$gte`, :expression:`$lt`, and :expression:`$lte`) don't
+use type bracketing. Instead, they compare values of different BSON
+types using the :ref:`specified BSON comparison order
+<bson-types-comparison-order>`.
+
+.. list-table::
+   :widths: 30 70
+   :header-rows: 1
+
+   * - Operator
+     - Description
+
+   * - :query:`$eq`
+     - Matches values equal to a specified value.
+
+   * - :query:`$gt`
+     - Matches values greater than a specified value.
+
+   * - :query:`$gte`
+     - Matches values greater than or equal to a specified value.
+
+   * - :query:`$in`
+     - Matches any values specified in an array.
+
+   * - :query:`$lt`
+     - Matches values less than a specified value.
+
+   * - :query:`$lte`
+     - Matches values less than or equal to a specified value.
+
+   * - :query:`$ne`
+     - Matches all values not equal to a specified value.
+
+   * - :query:`$nin`
+
+     - .. include:: /includes/query-predicates/nin-desc.rst
+
+.. toctree::
+   :titlesonly: 
+   :hidden: 
+
+   $eq </reference/operator/query/eq>
+   $gt </reference/operator/query/gt>
+   $gte </reference/operator/query/gte>
+   $in </reference/operator/query/in>
+   $lt </reference/operator/query/lt>
+   $lte </reference/operator/query/lte>
+   $ne </reference/operator/query/ne>
+   $nin </reference/operator/query/nin>

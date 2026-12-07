@@ -1,0 +1,195 @@
+===============================
+$indexStats (aggregation stage)
+===============================
+
+.. meta::
+   :description: Retrieve index usage statistics for a collection using the `$indexStats` aggregation stage. The stage returns index access counts, host, shard, and specification details for each index.
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Definition
+----------
+
+.. pipeline:: $indexStats
+
+   Returns statistics regarding the use of each index for the
+   collection. If running with :ref:`access control <authorization>`, 
+   authenticate as a user with at least the :authrole:`clusterMonitor` role.
+
+   The :pipeline:`$indexStats` stage takes an empty document and has
+   the following syntax:
+
+   .. code-block:: javascript
+
+      { $indexStats: { } }
+
+   For each index, the return document includes the following fields:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 30 70
+
+      * - Output Field
+        - Description
+
+      * - ``name``
+        - Index name.
+
+      * - :ref:`key <indexStats-output-key>`
+        - .. _indexStats-output-key:
+
+          Index key specification.
+
+          See also: :ref:`spec <indexStats-output-spec>`.
+
+      * - :ref:`host <indexStats-output-host>`
+
+        - .. _indexStats-output-host:
+        
+          The hostname and port of the :binary:`~bin.mongod` process.
+
+      * - :ref:`accesses <indexStats-output-accesses>`
+
+        - .. _indexStats-output-accesses:
+
+          Index usage metrics for the associated :ref:`host
+          <indexStats-output-host>`, including: 
+
+          - ``ops``: the number of user operations that used the index.
+            This value excludes internal operations, such as deletion
+            by :ref:`TTL indexes <index-feature-ttl>` or chunk split
+            and migration operations. This exclusion also covers index
+            access from replication, such as oplog application and
+            index builds during initial sync.
+
+          - ``since``: the time from which MongoDB gathered the
+            statistics
+
+          :red:`WARNING:` The ``accesses`` field reports index usage
+          metrics only for the node where the query runs. For more
+          comprehensive index usage statistics, run
+          :pipeline:`$indexStats` on each node in the cluster.
+          
+      * - :ref:`shard <indexStats-output-shard>`
+
+        - .. _indexStats-output-shard:
+        
+          The name of the shard associated with the :ref:`host
+          <indexStats-output-host>`
+
+          Only available for a sharded cluster.
+
+      * - :ref:`spec <indexStats-output-spec>`
+
+        - .. _indexStats-output-spec:
+        
+          The full specification document for the index, which includes
+          the index key and index properties.
+
+          The index option ``hidden`` is only included if the value is ``true``.
+
+      * - :ref:`building <indexStats-output-building>`
+      
+        - .. _indexStats-output-building:
+        
+          Indicates if the index is currently being built.
+        
+          Only available if ``true``.
+
+Behavior
+--------
+
+Accesses Field
+~~~~~~~~~~~~~~
+
+The statistics reported by the :ref:`accesses
+<indexStats-output-accesses>` field only apply to the node where
+the query is being run and only include index access driven
+by user requests. The ``accesses`` field excludes the following
+internal operations:
+
+- Deletion by :ref:`TTL indexes <index-feature-ttl>`
+- Chunk split and migration operations
+- Index access from replication, such as oplog application and
+  index builds during initial sync
+
+Restrictions
+~~~~~~~~~~~~
+
+- ``$indexStats`` must be the first stage in an aggregation pipeline.
+
+- ``$indexStats`` is not allowed in :ref:`transactions
+  <transactions>`.
+
+Index Statistics Reset Considerations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Statistics for an index reset on :binary:`~bin.mongod`
+  restart or index drop and recreation.
+- Modification of an existing index (see :collflag:`collMod <index>`
+  command) resets the statistics for that index.
+
+Examples
+--------
+
+.. tabs-drivers::
+
+   .. tab::
+      :tabid: shell
+
+      .. include:: /includes/sample-data-usage-singular.rst
+
+      Create the following indexes on the ``movies`` collection:
+
+      .. literalinclude:: /code-examples/tested/command-line/mongosh/aggregation/stages/indexStats/create-indexes.snippet.create-indexes.js
+         :language: javascript
+         :category: usage example
+
+      Run some queries against the collection:
+
+      .. literalinclude:: /code-examples/tested/command-line/mongosh/aggregation/stages/indexStats/run-queries.snippet.run-queries.js
+         :language: javascript
+         :category: usage example
+
+      The following aggregation operation returns a document that contains
+      usage statistics for each index on the ``movies`` collection:
+
+      .. io-code-block::
+         :copyable: true
+
+         .. input:: /code-examples/tested/command-line/mongosh/aggregation/stages/indexStats/index-stats.snippet.index-stats.js
+            :language: javascript
+            :category: usage example
+
+         .. output:: /code-examples/tested/command-line/mongosh/aggregation/stages/indexStats/index-stats-output.sh
+            :language: javascript
+   
+   .. tab::
+      :tabid: nodejs
+
+      .. include:: /includes/driver-examples/node/aggregation/stage-intro.rst
+
+         .. replacement:: stage-name
+
+            ``$indexStats``
+
+         .. replacement:: stage-specific-info
+
+         .. replacement:: method-description
+
+            returns a document that contains usage statistics for each index on
+            the collection
+         
+         .. replacement:: more-method-description
+
+      .. literalinclude:: /includes/driver-examples/node/aggregation/examples.js
+         :start-after: //start indexStats
+         :end-before: //end indexStats
+         :language: javascript
+         :dedent: 2

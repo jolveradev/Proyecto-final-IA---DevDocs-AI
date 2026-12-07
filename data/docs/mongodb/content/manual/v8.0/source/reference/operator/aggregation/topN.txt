@@ -1,0 +1,304 @@
+.. _topN_accumulator_operator:
+
+============================
+$topN (accumulator operator)
+============================
+
+.. meta::
+   :description: Use $topN to aggregate the top n elements in a group based on a specified sort order, preserving null values and supporting dynamic n values.
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Definition
+----------
+
+.. group:: $topN
+
+Returns an aggregation of the top ``n`` elements within a group,
+according to the specified sort order. If the group contains
+fewer than ``n`` elements, ``$topN`` returns all elements in the
+group.
+
+.. note:: Other Uses of ``$topN``
+
+   This page describes ``$topN`` when used as an **accumulator**.
+   Accumulators return an aggregated value across a group of input
+   documents.
+
+   You can also use the :window:`$topN (window function) <$topN>`,
+   which returns the top ``n`` elements from documents in a particular
+   window according to the specified sort order.
+
+Syntax
+------
+
+.. code-block:: javascript
+   :copyable: false
+
+   {
+      $topN:
+         {
+            n: <expression>,
+            sortBy: { <field1>: <sort order>, <field2>: <sort order> ... },
+            output: <expression>
+         }
+   }
+
+.. list-table::
+   :header-rows: 1
+   :class: border-table
+   :widths: 10 15 75
+
+   * - Field
+     - Type
+     - Description
+
+   * - ``n``
+     - Expression
+     - Determines the maximum number of results returned per
+       group. ``n`` must evaluate to a positive integer.
+
+   * - ``sortBy``
+     - Document
+     - Specifies the order of results, with syntax similar to
+       :pipeline:`$sort`. Does not affect the order of documents
+       in pipeline output.
+
+   * - ``output``
+     - Expression
+     - Specifies the output for each element in the group.
+       Can be any expression.
+
+Behavior
+--------
+
+Null and Missing Values
+~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``$topN`` does not filter out null values.
+- ``$topN`` converts missing values to null which are preserved in
+  the output.
+
+.. code-block:: javascript
+   :emphasize-lines: 7,8
+
+   db.aggregate( [
+      {
+         $documents: [
+            { playerId: "PlayerA", gameId: "G1", score: 1 },
+            { playerId: "PlayerB", gameId: "G1", score: 2 },
+            { playerId: "PlayerC", gameId: "G1", score: 3 },
+            { playerId: "PlayerD", gameId: "G1"},
+            { playerId: "PlayerE", gameId: "G1", score: null }
+         ]
+      },
+      {
+         $group:
+         {
+            _id: "$gameId",
+            playerId:
+               {
+                  $topN:
+                     {
+                        output: [ "$playerId", "$score" ],
+                        sortBy: { "score": 1 },
+                        n: 3
+                     }
+               }
+         }
+      }
+   ] )
+
+In this example:
+
+- :pipeline:`$documents` creates the literal documents that contain
+  player scores.
+- :pipeline:`$group` groups the documents by ``gameId``. This
+  example has only one ``gameId``, ``G1``.
+- ``PlayerD`` has a missing score and ``PlayerE`` has a
+  null ``score``. These values are both considered as null.
+- The ``playerId`` and ``score`` fields are specified as
+  ``output : ["$playerId"," $score"]`` and returned as array values.
+- Because of the ``sortBy: { "score" : 1 }``, the null values are
+  sorted to the front of the returned ``playerId`` array.
+
+.. code-block:: javascript
+   :copyable: false
+
+   [
+      {
+         _id: 'G1',
+         playerId: [ [ 'PlayerD', null ], [ 'PlayerE', null ], [ 'PlayerA', 1 ] ]
+      }
+   ]
+
+BSON Data Type Sort Ordering
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When sorting different types, the order of :ref:`BSON data types
+<bson_sort_order>` is used to determine ordering. As an example,
+consider a collection whose values consist of strings and numbers.
+
+- In an ascending sort, string values are sorted after numeric values.
+- In a descending sort, string values are sorted before numeric values.
+
+.. code-block:: javascript
+   :emphasize-lines: 5,6
+
+   db.aggregate( [
+      {
+         $documents: [
+            { playerId: "PlayerA", gameId: "G1", score: 1 },
+            { playerId: "PlayerB", gameId: "G1", score: "2" },
+            { playerId: "PlayerC", gameId: "G1", score: "" }
+         ]
+      },
+      {
+         $group:
+            {
+               _id: "$gameId",
+               playerId: {
+                  $topN:
+                  {
+                     output: ["$playerId","$score"],
+                     sortBy: {"score": -1},
+                     n: 3
+                  }
+               }
+            }
+      }
+   ] )
+
+In this example:
+
+- ``PlayerA`` has an integer score.
+- ``PlayerB`` has a string ``"2"`` score.
+- ``PlayerC`` has an empty string score.
+
+Because the sort is in descending ``{ "score" : -1 }``, the string
+literal values are sorted before ``PlayerA``'s numeric score:
+
+.. code-block:: javascript
+   :copyable: false
+
+   [
+      {
+         _id: "G1",
+         playerId: [ [ "PlayerB", "2" ], [ "PlayerC", "" ], [ "PlayerA", 1 ] ]
+      }
+   ]
+
+Examples
+--------
+
+.. include:: /includes/sample-data-usage.rst
+
+Find the Three Highest-Rated Movies in a Single Genre
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can use the ``$topN`` accumulator to find the three
+highest-rated movies in the ``Short`` genre.
+
+.. io-code-block::
+   :copyable: true
+
+   .. input:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/topN/find-top-three-shorts.js
+      :language: javascript
+      :category: syntax example
+
+   .. output:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/topN/find-top-three-shorts-output.sh
+      :visible: false
+      :language: javascript
+
+The example pipeline:
+
+- Uses :pipeline:`$match` to restrict the input to ``Short`` movies
+  that include an ``imdb.rating`` value.
+- Uses :pipeline:`$group` to place the matched movies into a single
+  ``Short`` group.
+- Uses ``sortBy: { "imdb.rating": -1, title: 1 }`` to rank movies
+  by rating and use ``title`` as a tie-breaker.
+- Specifies the fields returned by ``$topN`` with
+  ``output: [ "$title", "$imdb.rating" ]``.
+- Uses ``$topN`` to return the top three matching movies with
+  ``n: 3``.
+
+Find the Highest-Rated Movies for Each Genre
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can use the ``$topN`` accumulator to find the highest-rated
+movies for each genre.
+
+.. io-code-block::
+   :copyable: true
+
+   .. input:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/topN/find-top-per-genre.js
+      :language: javascript
+      :category: syntax example
+
+   .. output:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/topN/find-top-per-genre-output.sh
+      :visible: false
+      :language: javascript
+
+The example pipeline:
+
+- Uses :pipeline:`$unwind` to expand each movie's ``genres`` array.
+- Uses :pipeline:`$match` to keep only documents that include an
+  ``imdb.rating`` value.
+- Uses :pipeline:`$group` to group the results by genre.
+- Specifies the fields returned by ``$topN`` with
+  ``output: [ "$title", "$imdb.rating" ]``.
+- Uses ``sortBy: { "imdb.rating": -1, title: 1 }`` to rank movies
+  by rating and use ``title`` as a deterministic tie-breaker.
+- Uses ``$topN`` to return the top three movies for each genre with
+  ``n: 3``.
+- Uses :pipeline:`$sort` and :pipeline:`$limit` to show the first
+  five genres alphabetically.
+
+.. _topN-dynamic-n:
+
+Set n Dynamically Based on the Group Key
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can assign the value of ``n`` dynamically. The following
+example uses the :expression:`$cond` expression to return different
+numbers of movies based on content rating.
+
+.. io-code-block::
+   :copyable: true
+
+   .. input:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/topN/compute-n-based-on-group-key.js
+      :language: javascript
+      :category: syntax example
+      :emphasize-lines: 13
+
+   .. output:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/topN/compute-n-based-on-group-key-output.sh
+      :visible: false
+      :language: javascript
+
+The example pipeline:
+
+- Uses :pipeline:`$match` to keep only movies with ``G``, ``PG``,
+  ``PG-13``, or ``R`` content ratings that include an
+  ``imdb.rating`` value.
+- Uses :pipeline:`$group` to group the results by content rating
+  with ``_id: { rated: "$rated" }``.
+- Specifies the fields returned by ``$topN`` with
+  ``output: { title: "$title", rating: "$imdb.rating" }``.
+- If the content rating is ``PG`` then ``n`` is 3. Otherwise,
+  ``n`` is 1.
+- Uses ``sortBy: { "imdb.rating": -1 }`` to find the top ``n``
+  movies based on IMDb score.
+- Sorts the results by content rating in alphabetical order.
+
+Learn More
+----------
+
+- :ref:`agg-pipeline-limits`
+- :ref:`bson-types-comparison-order`

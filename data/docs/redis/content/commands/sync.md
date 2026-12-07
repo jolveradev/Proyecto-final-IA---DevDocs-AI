@@ -1,0 +1,64 @@
+---
+acl_categories:
+- '@admin'
+- '@slow'
+- '@dangerous'
+arity: 1
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+command_flags:
+- admin
+- noscript
+- no_async_loading
+- no_multi
+compatibility:
+  software:
+    standard: unsupported
+    active_active: unsupported
+  cloud:
+    standard: unsupported
+    active_active: unsupported
+description: An internal command used in replication.
+group: server
+hidden: false
+linkTitle: SYNC
+railroad_diagram: /images/railroad/sync.svg
+since: 1.0.0
+summary: An internal command used in replication.
+syntax_fmt: SYNC
+title: SYNC
+---
+Initiates a replication stream from the master.
+
+The `SYNC` command is called by Redis replicas for initiating a replication
+stream from the master. It has been replaced in newer versions of Redis by
+ [`PSYNC`](/content/commands/psync.md).
+
+For more information about replication in Redis please check the
+[replication page](/content/operate/oss_and_stack/management/replication.md).
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="sync-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+**Non-standard return value**, a bulk transfer of the data followed by `PING` and write requests from the master.
+
+-tab-sep-
+
+**Non-standard return value**, a bulk transfer of the data followed by `PING` and write requests from the master.
+
+{{< /multitabs >}}

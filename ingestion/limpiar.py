@@ -13,6 +13,7 @@ from ingestion.descargar_docs import load_sources
 from ingestion.limpieza import (
     django, docker, fastapi, flask, git, javascript,
     nodejs, openapi, python, react, sqlalchemy, typescript,
+    java, springboot, maven, postgresql, mongodb, redis,
 )
 from ingestion.limpieza.comun import write_jsonl
 
@@ -34,6 +35,12 @@ CLEANERS = {
     "flask": flask,
     "django": django,
     "sqlalchemy": sqlalchemy,
+    "java": java,
+    "springboot": springboot,
+    "maven": maven,
+    "postgresql": postgresql,
+    "mongodb": mongodb,
+    "redis": redis,
 }
 
 

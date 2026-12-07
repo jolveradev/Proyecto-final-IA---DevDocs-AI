@@ -1,0 +1,69 @@
+---
+Title: Redis Search configuration compatibility with Redis Software
+alwaysopen: false
+categories:
+- docs
+- operate
+- stack
+description: Redis Search configuration settings supported by Redis Software and Redis Cloud.
+linkTitle: Configuration
+toc: 'false'
+weight: 15
+---
+
+To configure Redis Search in [Redis Software](/content/operate/rs/_index.md) or [Redis Cloud](/content/operate/rc/_index.md), use one of the following methods instead of [`FT.CONFIG SET`](/content/commands/ft.config-set.md).
+
+## Configure search in Redis Cloud
+
+For Redis Cloud:
+
+- _Flexible or Annual [subscriptions](/content/operate/rc/subscriptions/_index.md)_: contact [support](https://redis.com/company/support/) to request a configuration change.
+    
+- _Free or Fixed subscriptions_: you cannot change Redis Search configuration.
+
+## Configure search in Redis Software
+
+For Redis Software, use one of the following methods:
+
+- Cluster Manager UI:
+
+  1. From the **Databases** list, select the database, then click **Configuration**.
+
+  1. Select the **Edit** button.
+
+  1. In the **Capabilities** section, click **Parameters**.
+
+  1. Enter the setting name and setting value in the **RediSearch** box.
+  
+      In the **Query Performance Factor** section, you can configure settings to improve query performance. See [Configure the query performance factor for Redis Search in Redis Software](/content/operate/oss_and_stack/stack-with-enterprise/search/query-performance-factor.md) for more information.
+
+      ![The Parameters dialog includes sections to edit RediSearch settings and the Query Performance Factor settings.](/images/rs/screenshots/databases/rs-config-search-params.png)
+
+  1. After you finish editing the module's configuration parameters, click **Done** to close the parameter editor.
+
+  1. Click **Save**.
+
+- [`rladmin tune db`](/content/operate/rs/references/cli-utilities/rladmin/tune.md#tune-db):
+
+    ```sh
+    $ rladmin tune db db:<ID|name> module_name search \
+        module_config_params "setting-name setting-value"
+    ```
+
+- [Configure module](/content/operate/rs/references/rest-api/requests/modules/config.md) REST API request:
+
+    ```sh
+    POST /v1/modules/config/bdb/<ID>
+    {
+      "modules": [
+        {
+          "module_name": "search",
+          "module_args": "setting-name setting-value"
+        }
+      ]
+    }
+    ```
+
+## Configuration settings
+
+See [configuration parameters](/content/develop/ai/search-and-query/administration/configuration.md) in the Develop section for parameter details and compatibility with Redis Software and Redis Cloud.

@@ -1,0 +1,67 @@
+---
+acl_categories:
+- '@admin'
+- '@slow'
+- '@dangerous'
+arity: 2
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+command_flags:
+- admin
+- noscript
+compatibility:
+  software:
+    standard: supported
+    active_active: supported
+  cloud:
+    standard: supported
+    active_active: supported
+complexity: O(1)
+container: HOTKEYS
+description: Stops hotkeys tracking.
+function: hotkeysCommand
+group: server
+hidden: false
+linkTitle: HOTKEYS STOP
+railroad_diagram: /images/railroad/hotkeys-stop.svg
+reply_schema:
+  const: OK
+since: 8.6.0
+summary: Stops hotkeys tracking.
+syntax_fmt: HOTKEYS STOP
+title: HOTKEYS STOP
+---
+Stops hotkeys tracking but preserves the collected data.
+
+After stopping, the tracking data remains available through [`HOTKEYS GET`](/content/commands/hotkeys-get.md) until [`HOTKEYS RESET`](/content/commands/hotkeys-reset.md) is called or a new tracking session is started.
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="return-info"
+    tab1="RESP2"
+    tab2="RESP3" >}}
+One of the following:
+
+- [Simple string reply](/content/develop/reference/protocol-spec.md#simple-strings): `OK` when tracking is successfully stopped.
+- [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors): when tracking is not currently active.
+
+-tab-sep-
+
+One of the following:
+
+- [Simple string reply](/content/develop/reference/protocol-spec.md#simple-strings): `OK` when tracking is successfully stopped.
+- [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors): when tracking is not currently active.
+
+{{< /multitabs >}}

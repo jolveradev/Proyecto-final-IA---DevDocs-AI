@@ -1,0 +1,75 @@
+---
+acl_categories:
+- '@slow'
+- '@scripting'
+arguments:
+- display_text: sha1
+  multiple: true
+  name: sha1
+  type: string
+arity: -3
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+command_flags:
+- noscript
+compatibility:
+  software:
+    standard: supported
+    active_active: supported
+  cloud:
+    standard: supported
+    active_active: supported
+complexity: O(N) with N being the number of scripts to check (so checking a single
+  script is an O(1) operation).
+description: Determines whether server-side Lua scripts exist in the script cache.
+group: scripting
+hidden: false
+hints:
+- request_policy:all_shards
+- response_policy:agg_logical_and
+linkTitle: SCRIPT EXISTS
+railroad_diagram: /images/railroad/script-exists.svg
+since: 2.6.0
+summary: Determines whether server-side Lua scripts exist in the script cache.
+syntax_fmt: SCRIPT EXISTS sha1 [sha1 ...]
+title: SCRIPT EXISTS
+---
+Returns information about the existence of the scripts in the script cache.
+
+This command accepts one or more SHA1 digests and returns a list of 1 and 0 values to indicate whether each script exists in the script cache. Before you run a pipeline, use this command to check whether Redis has loaded the scripts you need. For missing scripts, use [`SCRIPT LOAD`](/content/commands/script-load.md); then use [`EVALSHA`](/content/commands/evalsha.md) instead of [`EVAL`](/content/commands/eval.md) in the pipeline to save bandwidth.
+
+For more information about [`EVAL`](/content/commands/eval.md) scripts see [Introduction to Eval Scripts](/content/develop/programmability/eval-intro.md).
+
+## Required arguments
+
+<details open><summary><code>sha1 [sha1 ...]</code></summary>
+
+One or more SHA1 digests to look up in the script cache.
+
+</details>
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="script-exists-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+[Array reply](../../develop/reference/protocol-spec#arrays): an array of integers that correspond to the specified SHA1 digest arguments.
+
+-tab-sep-
+
+[Array reply](../../develop/reference/protocol-spec#arrays): an array of integers that correspond to the specified SHA1 digest arguments.
+
+{{< /multitabs >}}

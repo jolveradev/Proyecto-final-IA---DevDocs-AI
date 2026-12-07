@@ -1,0 +1,84 @@
+---
+acl_categories:
+- '@cms'
+- '@read'
+- '@fast'
+arguments:
+- name: key
+  type: key
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+compatibility:
+  software:
+    general: supported
+  cloud:
+    pro: supported
+    essentials: supported
+complexity: O(1)
+description: Returns information about a sketch
+group: cms
+hidden: false
+linkTitle: CMS.INFO
+module: Bloom
+railroad_diagram: /images/railroad/cms.info.svg
+since: 2.0.0
+stack_path: docs/data-types/probabilistic
+summary: Returns information about a sketch
+syntax_fmt: CMS.INFO key
+title: CMS.INFO
+---
+Returns width, depth, count, and cell size of the sketch.
+
+## Required arguments
+
+<details open><summary><code>key</code></summary>
+
+The name of the sketch.
+
+</details>
+
+## Examples
+
+```
+redis> CMS.INFO test
+ 1) width
+ 2) (integer) 2000
+ 3) depth
+ 4) (integer) 7
+ 5) count
+ 6) (integer) 0
+ 7) cell size
+ 8) (integer) 4
+```
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="cms-info-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+One of the following:
+
+* [Array reply](/content/develop/reference/protocol-spec.md#arrays) of [simple string reply](/content/develop/reference/protocol-spec.md#simple-strings) and [integer reply](/content/develop/reference/protocol-spec.md#integers) pairs containing sketch information.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: invalid arguments, missing key, or wrong key type.
+
+-tab-sep-
+
+One of the following:
+
+* [Map reply](/content/develop/reference/protocol-spec.md#maps) of [simple string reply](/content/develop/reference/protocol-spec.md#simple-strings) and [integer reply](/content/develop/reference/protocol-spec.md#integers) pairs containing sketch information.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: invalid arguments, missing key, or wrong key type.
+
+{{< /multitabs >}}

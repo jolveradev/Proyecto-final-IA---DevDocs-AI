@@ -1,0 +1,196 @@
+[
+  {
+    "id": "i2-01",
+    "technology": "java",
+    "question": "¿Cuál es la diferencia entre ArrayList y HashSet?",
+    "expected_terms": [
+      "ArrayList",
+      "HashSet"
+    ],
+    "expected_answer_points": [
+      "ArrayList conserva el orden de inserción y permite duplicados.",
+      "HashSet no admite duplicados y no garantiza el orden de iteración."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-02",
+    "technology": "java",
+    "question": "¿Qué diferencia hay entre shutdown() y shutdownNow() en ExecutorService?",
+    "expected_terms": [
+      "ExecutorService",
+      "shutdown",
+      "shutdownNow"
+    ],
+    "expected_answer_points": [
+      "shutdown permite terminar las tareas ya enviadas.",
+      "shutdownNow intenta interrumpir las tareas activas y devuelve las pendientes."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-03",
+    "technology": "springboot",
+    "question": "¿Cómo se configura una conexión a PostgreSQL mediante un DataSource en Spring Boot?",
+    "expected_terms": [
+      "spring.datasource.url",
+      "spring.datasource.username",
+      "spring.datasource.password"
+    ],
+    "expected_answer_points": [
+      "Las propiedades spring.datasource permiten configurar la conexión.",
+      "Se necesita el controlador JDBC correspondiente."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-04",
+    "technology": "springboot",
+    "question": "¿Cómo se activa un perfil de configuración en Spring Boot?",
+    "expected_terms": [
+      "spring.profiles.active",
+      "profiles"
+    ],
+    "expected_answer_points": [
+      "spring.profiles.active selecciona los perfiles activos."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-05",
+    "technology": "maven",
+    "question": "¿Qué diferencia hay entre las fases package, install y deploy de Maven?",
+    "expected_terms": [
+      "package",
+      "install",
+      "deploy"
+    ],
+    "expected_answer_points": [
+      "package empaqueta el artefacto.",
+      "install lo instala en el repositorio local.",
+      "deploy lo publica en un repositorio remoto."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-06",
+    "technology": "maven",
+    "question": "¿Qué diferencia hay entre los alcances compile, runtime y test de una dependencia Maven?",
+    "expected_terms": [
+      "compile",
+      "runtime",
+      "test"
+    ],
+    "expected_answer_points": [
+      "compile es el alcance predeterminado.",
+      "runtime no es necesario para compilar pero sí para ejecutar.",
+      "test se usa para compilación y ejecución de pruebas."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-07",
+    "technology": "postgresql",
+    "question": "¿Cuál es la diferencia entre INNER JOIN y LEFT JOIN en PostgreSQL?",
+    "expected_terms": [
+      "INNER JOIN",
+      "LEFT JOIN"
+    ],
+    "expected_answer_points": [
+      "INNER JOIN devuelve coincidencias.",
+      "LEFT JOIN conserva las filas de la tabla izquierda y rellena con NULL las columnas sin coincidencia de la derecha."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-08",
+    "technology": "postgresql",
+    "question": "¿Cómo se utilizan BEGIN, COMMIT y ROLLBACK en una transacción?",
+    "expected_terms": [
+      "BEGIN",
+      "COMMIT",
+      "ROLLBACK"
+    ],
+    "expected_answer_points": [
+      "BEGIN inicia un bloque de transacción.",
+      "COMMIT confirma los cambios.",
+      "ROLLBACK cancela los cambios de la transacción."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-09",
+    "technology": "mongodb",
+    "question": "¿Para qué sirve un aggregation pipeline en MongoDB?",
+    "expected_terms": [
+      "aggregation pipeline",
+      "$match",
+      "$group"
+    ],
+    "expected_answer_points": [
+      "Procesa documentos mediante etapas sucesivas.",
+      "Las etapas pueden filtrar y agrupar documentos."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-10",
+    "technology": "mongodb",
+    "question": "¿Cómo se crea un índice ascendente sobre un campo de una colección en MongoDB?",
+    "expected_terms": [
+      "createIndex"
+    ],
+    "expected_answer_points": [
+      "Se utiliza createIndex con el campo y el valor 1, por ejemplo db.users.createIndex({name: 1})."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-11",
+    "technology": "redis",
+    "question": "¿Cuál es la diferencia entre los mecanismos de persistencia RDB y AOF?",
+    "expected_terms": [
+      "RDB",
+      "AOF"
+    ],
+    "expected_answer_points": [
+      "RDB realiza instantáneas del conjunto de datos.",
+      "AOF registra operaciones de escritura para reconstruir el estado."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-12",
+    "technology": "redis",
+    "question": "¿Cómo se establece un tiempo de expiración de 60 segundos para una clave existente?",
+    "expected_terms": [
+      "EXPIRE",
+      "seconds"
+    ],
+    "expected_answer_points": [
+      "Se usa EXPIRE clave 60."
+    ],
+    "expected_abstention": false,
+    "verified_in_corpus": false
+  },
+  {
+    "id": "i2-13",
+    "technology": null,
+    "question": "¿Cuál fue el número de matrícula del primer alumno inscrito en la Facultad de Matemáticas de la UADY?",
+    "expected_terms": [],
+    "expected_answer_points": [],
+    "expected_abstention": true,
+    "verified_in_corpus": false
+  }
+]
