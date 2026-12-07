@@ -49,7 +49,10 @@ El sistema tiene dos fases:
 
 5. **Recuperación:** la pregunta se convierte en vector con el mismo modelo y se
    buscan los fragmentos más cercanos, filtrando por tecnología y versión. Si
-   ninguno es suficientemente relevante, el sistema se abstiene.
+   ninguno es suficientemente relevante, el sistema se abstiene: la similitud
+   (`score`) del mejor fragmento debe ser al menos **0,65** (`MIN_SCORE` en
+   `rag/generate.py`); por debajo, responde que no tiene evidencia sin llamar a
+   Gemini.
 6. **Generación:** **Gemini** recibe la pregunta y solo los fragmentos
    recuperados, y responde citando las fuentes.
 
@@ -146,24 +149,39 @@ Requiere **Python 3.11 o superior** (probado con Python 3.13) y Git.
    Copy-Item .env.example .env
    ```
 
-5. **Iniciar el servidor**
+5. **Indexar la documentación de la demo** (una sola vez, unos 15 minutos)
+
+   ```powershell
+   python -m ingestion.indexar javascript --type guide
+   ```
+
+6. **Iniciar la API**
 
    ```powershell
    uvicorn app.main:app --reload
    ```
 
-6. **Comprobar que funciona**
+7. **Iniciar la interfaz** (en otra terminal, con el entorno activado)
 
-   - http://127.0.0.1:8000/health debe responder `{"status":"ok"}`.
+   ```powershell
+   streamlit run ui/streamlit_app.py
+   ```
+
+8. **Comprobar que funciona**
+
+   - http://127.0.0.1:8000/health debe responder `status: ok` y el número de chunks.
    - http://127.0.0.1:8000/docs muestra la documentación interactiva de la API.
+   - http://localhost:8501 abre la interfaz: escribe una pregunta, por ejemplo
+     "¿Qué es un closure?".
 
 ---
 
 ## Documentación fuente
 
-La documentación ya está incluida en `data/docs/`: JavaScript, TypeScript, React,
-Node.js 26, Git (*Pro Git*) y Docker. No necesitas descargarla para usar el
-proyecto.
+La documentación ya está incluida en `data/docs/` (18 fuentes): JavaScript,
+TypeScript, React, Node.js 26, Git (*Pro Git*), Docker, FastAPI, OpenAPI, Python,
+Flask, Django, SQLAlchemy, Java, Spring Boot, Maven, PostgreSQL, MongoDB y Redis.
+No necesitas descargarla para usar el proyecto.
 
 Para actualizarla (requiere Git y el entorno virtual activo):
 
@@ -182,7 +200,7 @@ python ingestion/descargar_docs.py --all          # todas
 
 ### Limpieza
 
-Implementada para las seis fuentes:
+Implementada para las 18 fuentes:
 
 ```powershell
 python -m ingestion.limpiar react          # una o varias fuentes
@@ -209,7 +227,8 @@ python -m ingestion.fragmentar git          # una o varias fuentes
 python -m ingestion.fragmentar --all        # todas las de data/processed/
 ```
 
-Genera `data/chunks/<tecnología>.jsonl` (16 027 chunks en total) con los campos
+Genera `data/chunks/<tecnología>.jsonl` (64 052 chunks en total, de las 18
+fuentes) con los campos
 `chunk_id`, `chunk_index`, `technology`, `version`, `document_type`, `title`,
 `section`, `source_url`, `source_path` y `text`. La lógica está en
 `rag/chunking.py`:
@@ -234,9 +253,10 @@ python -m ingestion.indexar javascript --type guide    # unos 15 minutos
 python -m ingestion.buscar "¿Qué es un closure?"       # prueba la búsqueda
 ```
 
-Repetir el comando es seguro: salta los chunks que ya están guardados. La API, la
-generación con Gemini y la interfaz Streamlit siguen pendientes; el estado y las
-instrucciones para continuar están en [rag/README.md](rag/README.md).
+Repetir el comando es seguro: salta los chunks que ya están guardados. Con la
+cuota gratuita de Google no se pueden indexar las 18 fuentes completas (64 052
+chunks); para la demo se indexa la guía de JavaScript (622 chunks). El estado de
+cada etapa está en [rag/README.md](rag/README.md).
 
 ### Licencias de la documentación
 
