@@ -4,23 +4,19 @@ Lógica del RAG, una pieza por etapa: chunking, embeddings, almacenamiento en
 ChromaDB y generación con Gemini. Esta carpeta no depende de FastAPI: la usan
 `app/`, `ingestion/` y `evaluation/`.
 
-Enunciado del proyecto (profesor):
-[proyecto RAG.md](https://github.com/victoruccetina/inteligencia-artificial/blob/main/RAG/Proyecto%20final/proyecto%20RAG.md).
-Su ejemplo didáctico está en la carpeta `RAG/project/` del mismo repositorio.
-
 ## Estado
 
 | Etapa | Archivo | Estado |
 |---|---|---|
 | Descargar la documentación | `ingestion/descargar_docs.py` | Hecho |
 | Limpiar | `ingestion/limpiar.py`, `ingestion/limpieza/` | Hecho |
-| Chunking | `rag/chunking.py`, `ingestion/fragmentar.py` | Hecho (16 027 chunks en `data/chunks/`) |
+| Chunking | `rag/chunking.py`, `ingestion/fragmentar.py` | Hecho (64 052 chunks de 18 fuentes en `data/chunks/`) |
 | Embeddings con Google AI | `rag/embed.py` | Hecho |
 | Guardar y buscar en ChromaDB | `rag/store.py`, `ingestion/indexar.py` | Hecho |
 | Generar la respuesta con Gemini | `rag/generate.py` | Hecho |
-| API: `/health`, `/ingest`, `/query` | `app/main.py` | **Pendiente** (hoy solo existe `/health`) |
+| API: `/health`, `/ingest`, `/query` | `app/main.py` | Hecho |
 | Interfaz Streamlit | `ui/streamlit_app.py` | Hecho |
-| Evaluación | `evaluation/` | Hecho |
+| Evaluación | `evaluation/` | Parcial: `evaluation/evaluar.py` solo mide la recuperación |
 
 ## Cómo dejar funcionando lo que ya está
 
@@ -60,7 +56,7 @@ chunks = chunk_document(document)
 store.add_chunks(chunks, embed_documents([c["section"] + "\n\n" + c["text"] for c in chunks]))
 ```
 
-## Lo que debe cumplir lo que falte (resumen del enunciado y de `CLAUDE.md`)
+## Requisitos (para revisar lo ya hecho)
 
 - `/query` recibe `question` y, opcionalmente, `top_k`, y devuelve `answer`,
   `citations` (con `id`, `source`, `text` y `score`) y `abstained`. Una pregunta
@@ -76,7 +72,8 @@ store.add_chunks(chunks, embed_documents([c["section"] + "\n\n" + c["text"] for 
 - El mismo modelo (`gemini-embedding-001`) vectoriza documentos y preguntas.
   No se usa el modelo de embeddings que trae Chroma.
 - Pregunta imposible para la demo: una cuyo tema no esté en el corpus (por
-  ejemplo, "¿Cómo hago una *list comprehension* en Python?" si solo está JavaScript).
+  ejemplo, "¿Cómo configurar el motor de físicas PhysX en Unreal Engine 5?").
+  Ojo: "list comprehension en Python" ya **no** sirve, porque Python está indexado.
 
 ## Umbral para abstenerse: primeras mediciones
 
@@ -88,10 +85,10 @@ resultado fue:
 | Del corpus | ¿Qué es un closure y para qué sirve? | 0,748 | Sí ("Closures") |
 | Del corpus | ¿Cómo se encadenan promesas con then? | 0,771 | Sí ("Using promises > Chaining") |
 | Del corpus | ¿Cómo funciona la herencia por prototipos? | 0,742 | Sí ("Inheritance and the prototype chain") |
-| Imposible | ¿Cómo hago una list comprehension en Python? | 0,596 | No hay respuesta: debe abstenerse |
+| Imposible (medida cuando solo estaba JavaScript) | ¿Cómo hago una list comprehension en Python? | 0,596 | No hay respuesta: debe abstenerse |
 
 Un texto sin relación **no da 0**: ronda 0,6. Por eso el `min_score = 0,05` del
-ejemplo del profesor no sirve aquí. Un punto de partida razonable es **0,65**,
+ejemplo no sirve aquí. Un punto de partida razonable es **0,65**,
 pero son solo cuatro preguntas: hay que recalibrarlo con más preguntas (también
 imposibles) en la etapa de evaluación.
 
