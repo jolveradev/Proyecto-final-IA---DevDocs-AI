@@ -17,10 +17,10 @@ Su ejemplo didáctico está en la carpeta `RAG/project/` del mismo repositorio.
 | Chunking | `rag/chunking.py`, `ingestion/fragmentar.py` | Hecho (16 027 chunks en `data/chunks/`) |
 | Embeddings con Google AI | `rag/embed.py` | Hecho |
 | Guardar y buscar en ChromaDB | `rag/store.py`, `ingestion/indexar.py` | Hecho |
-| Generar la respuesta con Gemini | `rag/generate.py` | **Pendiente** |
+| Generar la respuesta con Gemini | `rag/generate.py` | Hecho |
 | API: `/health`, `/ingest`, `/query` | `app/main.py` | **Pendiente** (hoy solo existe `/health`) |
-| Interfaz Streamlit | `ui/streamlit_app.py` | **Pendiente** |
-| Evaluación | `evaluation/` | **Pendiente** |
+| Interfaz Streamlit | `ui/streamlit_app.py` | Hecho |
+| Evaluación | `evaluation/` | Hecho |
 
 ## Cómo dejar funcionando lo que ya está
 
