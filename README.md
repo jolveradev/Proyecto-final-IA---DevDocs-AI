@@ -32,37 +32,46 @@ parámetros o versiones que suenan creíbles. En DevDocs AI:
 
 ## Cómo funciona
 
-El sistema tiene dos fases:
+### Diagrama de arquitectura
 
-**Indexación** (se ejecuta al cargar o actualizar la documentación)
+El funcionamiento de DevDocs AI se divide en dos fases:
+la indexación de la documentación técnica y la consulta
+mediante una arquitectura RAG.
 
-1. **Obtención y limpieza:** se obtiene la documentación técnica y se extrae su
-   texto, sin menús ni contenido ajeno.
-2. **Chunking:** el texto se divide en fragmentos por secciones y encabezados,
-   sin cortar los bloques de código a la mitad.
-3. **Embeddings:** cada fragmento se convierte en un vector con el modelo de
-   embeddings de Google AI.
-4. **Almacenamiento:** los vectores, el texto y sus metadatos (tecnología,
-   versión, sección y URL de origen) se guardan en **ChromaDB**.
+```mermaid
+flowchart TD
+    subgraph INDEX["Fase 1: Indexación"]
+        A["Documentación oficial"] --> B["Obtención y limpieza"]
+        B --> C["Chunking"]
+        C --> D["Embeddings - Google AI"]
+        D --> E[("ChromaDB")]
+    end
 
-**Consulta** (se ejecuta en cada pregunta)
+    subgraph QUERY["Fase 2: Consulta"]
+        U["Usuario"] --> UI["Interfaz Streamlit"]
+        UI --> API["Backend FastAPI"]
+        API --> F["Embedding de la pregunta"]
+        F --> G["Recuperación por similitud"]
+        G --> H{"¿Contexto relevante?"}
+        H -->|Sí| I["Construcción del prompt"]
+        I --> J["Gemini"]
+        J --> K["Respuesta con citas"]
+        H -->|No| L["Abstención"]
+        K --> M["Respuesta al usuario"]
+        L --> M
+    end
 
-5. **Recuperación:** la pregunta se convierte en vector con el mismo modelo y se
-   buscan los fragmentos más cercanos, filtrando por tecnología y versión. Si
-   ninguno es suficientemente relevante, el sistema se abstiene: la similitud
-   (`score`) del mejor fragmento debe ser al menos **0,65** (`MIN_SCORE` en
-   `rag/generate.py`); por debajo, responde que no tiene evidencia sin llamar a
-   Gemini.
-6. **Generación:** **Gemini** recibe la pregunta y solo los fragmentos
-   recuperados, y responde citando las fuentes.
+    E --> G
 
-```
-Documentación → limpieza → chunks → embeddings → ChromaDB
-                                                     │
-Pregunta → embedding → recuperación ─────────────────┘
-                            │
-                            ▼
-                Gemini → respuesta + citas (o abstención)
+    classDef storage fill:#166534,stroke:#15803d,color:#fff
+    classDef process fill:#1e40af,stroke:#2563eb,color:#fff
+    classDef decision fill:#92400e,stroke:#d97706,color:#fff
+    classDef output fill:#115e59,stroke:#0d9488,color:#fff
+
+    class A,B,C,D,F,G,I,J,UI,API process
+    class E storage
+    class H decision
+    class K,L,M output
 ```
 
 ---
