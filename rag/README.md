@@ -86,6 +86,7 @@ resultado fue:
 | Del corpus | ¿Cómo se encadenan promesas con then? | 0,771 | Sí ("Using promises > Chaining") |
 | Del corpus | ¿Cómo funciona la herencia por prototipos? | 0,742 | Sí ("Inheritance and the prototype chain") |
 | Imposible (medida cuando solo estaba JavaScript) | ¿Cómo hago una list comprehension en Python? | 0,596 | No hay respuesta: debe abstenerse |
+| Imposible (con JavaScript y Python indexados) | ¿Cómo configurar el motor de físicas PhysX en Unreal Engine 5? | 0,554 | No hay respuesta: se abstuvo sin llamar a Gemini |
 
 Un texto sin relación **no da 0**: ronda 0,6. Por eso el `min_score = 0,05` del
 ejemplo no sirve aquí. Un punto de partida razonable es **0,65**,
