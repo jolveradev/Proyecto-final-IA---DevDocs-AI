@@ -1,0 +1,95 @@
+---
+acl_categories:
+- '@read'
+- '@hash'
+- '@slow'
+arguments:
+- display_text: key
+  key_spec_index: 0
+  name: key
+  type: key
+arity: 2
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+command_flags:
+- readonly
+compatibility:
+  software:
+    standard: supported
+    active_active: supported
+  cloud:
+    standard: supported
+    active_active: supported
+complexity: O(N) where N is the size of the hash.
+description: Returns all fields in a hash.
+group: hash
+hidden: false
+hints:
+- nondeterministic_output_order
+key_specs:
+- RO: true
+  access: true
+  begin_search:
+    spec:
+      index: 1
+    type: index
+  find_keys:
+    spec:
+      keystep: 1
+      lastkey: 0
+      limit: 0
+    type: range
+linkTitle: HKEYS
+railroad_diagram: /images/railroad/hkeys.svg
+since: 2.0.0
+summary: Returns all fields in a hash.
+syntax_fmt: HKEYS key
+title: HKEYS
+---
+Returns all field names in the hash stored at `key`.
+
+## Required arguments
+
+<details open><summary><code>key</code></summary>
+
+The name of the key that holds the hash.
+
+</details>
+
+## Examples
+
+{{% redis-cli %}}
+redis> HSET myhash field1 "Hello"
+(integer) 1
+redis> HSET myhash field2 "World"
+(integer) 1
+redis> HKEYS myhash
+1) "field1"
+2) "field2"
+{{% /redis-cli %}}
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="hkeys-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+[Array reply](../../develop/reference/protocol-spec#arrays): a list of fields in the hash, or an empty list when the key does not exist
+
+-tab-sep-
+
+[Array reply](../../develop/reference/protocol-spec#arrays): a list of fields in the hash, or an empty list when the key does not exist.
+
+{{< /multitabs >}}

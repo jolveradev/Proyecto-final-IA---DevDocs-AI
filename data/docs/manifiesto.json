@@ -93,6 +93,26 @@
     "files": 105
   },
   {
+    "technology": "java",
+    "repo": "https://github.com/openjdk/jdk21u.git",
+    "ref": "master",
+    "paths": [
+      "src/java.base/share/classes/java/lang",
+      "src/java.base/share/classes/java/util",
+      "src/java.base/share/classes/java/io",
+      "src/java.base/share/classes/java/time",
+      "src/java.sql/share/classes/java/sql"
+    ],
+    "extensions": [
+      ".java"
+    ],
+    "root_files": [],
+    "commit": "44be5c6faa2608aa81e9bf95d7aeb669a5308e1c",
+    "downloaded_at": "2026-12-07T00:33:38+00:00",
+    "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+    "files": 903
+  },
+  {
     "technology": "javascript",
     "repo": "https://github.com/mdn/content.git",
     "ref": "main",
@@ -108,6 +128,43 @@
     "downloaded_at": "2026-12-04T04:59:20+00:00",
     "license": "CC-BY-SA-2.5",
     "files": 1349
+  },
+  {
+    "technology": "maven",
+    "repo": "https://github.com/apache/maven-site.git",
+    "ref": "master",
+    "paths": [
+      "content/markdown/guides"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "a8698fd91de2b9dd7240ef4b3eeac07f0bd22564",
+    "downloaded_at": "2026-12-07T00:33:46+00:00",
+    "license": "Apache-2.0",
+    "files": 69
+  },
+  {
+    "technology": "mongodb",
+    "repo": "https://github.com/mongodb/docs.git",
+    "ref": "main",
+    "paths": [
+      "content/manual/v8.0/source"
+    ],
+    "extensions": [
+      ".txt",
+      ".rst",
+      ".yaml",
+      ".yml",
+      ".js",
+      ".json"
+    ],
+    "root_files": [],
+    "commit": "eaf5be0d47ecae99ee36f58275aa3a68df56b7a0",
+    "downloaded_at": "2026-12-07T00:34:17+00:00",
+    "license": "CC-BY-NC-SA-3.0",
+    "files": 4522
   },
   {
     "technology": "nodejs",
@@ -140,6 +197,22 @@
     "downloaded_at": "2026-12-06T22:07:21+00:00",
     "license": "Apache-2.0",
     "files": 23
+  },
+  {
+    "technology": "postgresql",
+    "repo": "https://github.com/postgres/postgres.git",
+    "ref": "REL_17_STABLE",
+    "paths": [
+      "doc/src/sgml"
+    ],
+    "extensions": [
+      ".sgml"
+    ],
+    "root_files": [],
+    "commit": "2edfcde3f3a3116e499114a63c9d3bd441ba5562",
+    "downloaded_at": "2026-12-07T00:33:52+00:00",
+    "license": "PostgreSQL",
+    "files": 386
   },
   {
     "technology": "python",
@@ -176,6 +249,46 @@
     "downloaded_at": "2026-12-04T04:31:00+00:00",
     "license": "CC-BY-4.0",
     "files": 143
+  },
+  {
+    "technology": "redis",
+    "repo": "https://github.com/redis/docs.git",
+    "ref": "main",
+    "paths": [
+      "content/develop",
+      "content/operate/oss_and_stack",
+      "content/commands"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "390da1dcf01e2b000a9304fdfc041daf312ea0ff",
+    "downloaded_at": "2026-12-07T00:34:35+00:00",
+    "license": "CC-BY-NC-SA-4.0",
+    "files": 2990
+  },
+  {
+    "technology": "springboot",
+    "repo": "https://github.com/spring-projects/spring-boot.git",
+    "ref": "3.5.x",
+    "paths": [
+      "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference"
+    ],
+    "extensions": [
+      ".adoc",
+      ".java",
+      ".kt",
+      ".xml",
+      ".yaml",
+      ".yml",
+      ".properties"
+    ],
+    "root_files": [],
+    "commit": "93edd167bda17fbf69f046dd999868b49e771a95",
+    "downloaded_at": "2026-12-07T00:33:43+00:00",
+    "license": "Apache-2.0",
+    "files": 84
   },
   {
     "technology": "sqlalchemy",

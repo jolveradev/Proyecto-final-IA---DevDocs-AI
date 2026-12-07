@@ -1,0 +1,94 @@
+---
+acl_categories:
+- '@topk'
+- '@read'
+- '@slow'
+arguments:
+- name: key
+  type: key
+- multiple: true
+  name: item
+  type: string
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+compatibility:
+  software:
+    general: supported
+  cloud:
+    pro: supported
+    essentials: supported
+complexity: O(n) where n is the number of items
+deprecated_since: '2.4'
+description: Return the count for one or more items in a sketch
+group: topk
+hidden: false
+linkTitle: TOPK.COUNT
+module: Bloom
+railroad_diagram: /images/railroad/topk.count.svg
+since: 2.0.0
+stack_path: docs/data-types/probabilistic
+summary: Return the count for one or more items are in a sketch
+syntax_fmt: TOPK.COUNT key item [item ...]
+title: TOPK.COUNT
+---
+Returns counts for each item present in the sketch. 
+Multiple items can be requested at once.
+Please note this number will never be higher than the real count and will likely be lower.
+
+This command has been deprecated. The count value is not a representative of
+the number of appearances of an item.
+
+## Required arguments
+
+<details open><summary><code>key</code></summary>
+
+the name of the sketch where items are to be counted.
+
+</details>
+
+<details open><summary><code>item [item ...]</code></summary>
+
+the items to be counted.
+
+</details>
+
+## Examples
+
+```
+redis> TOPK.COUNT topk foo 42 nonexist
+1) (integer) 3
+2) (integer) 1
+3) (integer) 0
+```
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="topk-count-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+One of the following:
+
+* [Array](/content/develop/reference/protocol-spec.md#arrays) of [integer replies](/content/develop/reference/protocol-spec.md#integers) representing the count of each specified item. For non-existant items, `0` is returned.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: incorrect number of arguments, non-existant key, or key of the incorrect type.
+
+-tab-sep-
+
+One of the following:
+
+* [Array](/content/develop/reference/protocol-spec.md#arrays) of [integer replies](/content/develop/reference/protocol-spec.md#integers) representing the count of each specified item. For non-existant items, `0` is returned.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: incorrect number of arguments, non-existant key, or key of the incorrect type.
+
+{{< /multitabs >}}

@@ -1,0 +1,138 @@
+---
+acl_categories:
+- '@timeseries'
+- '@read'
+- '@slow'
+arguments:
+- arguments:
+  - name: l=v
+    type: string
+  - name: l!=v
+    type: string
+  - name: l=
+    type: string
+  - name: l!=
+    type: string
+  - name: l=(v1,v2,...)
+    type: string
+  - name: l!=(v1,v2,...)
+    type: string
+  multiple: true
+  name: filterExpr
+  type: oneof
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+compatibility:
+  software:
+    general: supported
+  cloud:
+    pro: supported
+    essentials: supported
+complexity: O(n) where n is the number of time-series that match the filters
+description: Get all time series keys matching a filter list
+group: timeseries
+hidden: false
+linkTitle: TS.QUERYINDEX
+module: TimeSeries
+railroad_diagram: /images/railroad/ts.queryindex.svg
+since: 1.0.0
+stack_path: docs/data-types/timeseries
+summary: Get all time series keys matching a filter list
+syntax: "TS.QUERYINDEX filterExpr..."
+syntax_fmt: "TS.QUERYINDEX <l=v | l!=v | l= | l!= | l=(v1,v2,...) |\n  l!=(v1,v2,...)\
+  \ [l=v | l!=v | l= | l!= | l=(v1,v2,...) |\n  l!=(v1,v2,...) ...]>"
+title: TS.QUERYINDEX
+---
+> [!NOTE]
+> This command's behavior varies in clustered Redis environments. See the [multi-key operations](/content/develop/using-commands/multi-key-operations.md) page for more information.
+
+
+
+Get all time series keys matching a filter list. Note: all matching keys will be listed, whether or not the user has read access.
+
+[Examples](#examples)
+
+## Required arguments
+
+<details open>
+<summary><code>filterExpr...</code></summary>
+
+filters time series based on their labels and label values.
+
+{{< embed-md "ts-filter-expr.md" >}}
+</details>
+
+<note><b>Note:</b> The `QUERYINDEX` command cannot be part of a transaction when running on a Redis cluster.</note>
+
+## Examples
+
+<details open>
+<summary><b>Find keys by location and sensor type</b></summary>
+
+Create a set of sensors to measure temperature and humidity in your study and kitchen.
+
+{{% redis-cli %}}
+redis> TS.CREATE telemetry:study:temperature LABELS room study type temperature
+OK
+redis> TS.CREATE telemetry:study:humidity LABELS room study type humidity
+OK
+redis> TS.CREATE telemetry:kitchen:temperature LABELS room kitchen type temperature
+OK
+redis> TS.CREATE telemetry:kitchen:humidity LABELS room kitchen type humidity
+OK
+{{% /redis-cli %}}
+
+Retrieve keys of all time series representing sensors located in the kitchen. 
+
+{{% redis-cli %}}
+redis> TS.QUERYINDEX room=kitchen
+1) "telemetry:kitchen:humidity"
+2) "telemetry:kitchen:temperature"
+{{% /redis-cli %}}
+
+To retrieve the keys of all time series representing sensors that measure temperature, use this query:
+
+{{% redis-cli %}}
+redis> TS.QUERYINDEX type=temperature
+1) "telemetry:kitchen:temperature"
+2) "telemetry:study:temperature"
+{{% /redis-cli %}}
+</details>
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="ts-queryindex-return-info"
+    tab1="RESP2"
+    tab2="RESP3" >}}
+
+One of the following:
+* [Array reply](/content/develop/reference/protocol-spec.md#arrays) where each element is a [Bulk string reply](/content/develop/reference/protocol-spec.md#bulk-strings): a time series key. The array is empty if no time series matches the filter.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: invalid filter expression.
+
+-tab-sep-
+
+One of the following:
+* [Set reply](/content/develop/reference/protocol-spec.md#sets) where each element is a [Bulk string reply](/content/develop/reference/protocol-spec.md#bulk-strings): a time series key. The set is empty if no time series matches the filter.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) in these cases: invalid filter expression.
+
+{{< /multitabs >}}
+
+## See also
+
+[`TS.CREATE`](/content/commands/ts.create.md) | [`TS.MRANGE`](/content/commands/ts.mrange.md) | [`TS.MREVRANGE`](/content/commands/ts.mrevrange.md) | [`TS.MGET`](/content/commands/ts.mget.md)
+
+## Related topics
+
+[RedisTimeSeries](/content/develop/data-types/timeseries/_index.md)

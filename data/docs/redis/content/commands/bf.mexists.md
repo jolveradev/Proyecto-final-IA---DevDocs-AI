@@ -1,0 +1,91 @@
+---
+acl_categories:
+- '@bloom'
+- '@read'
+- '@slow'
+arguments:
+- name: key
+  type: key
+- multiple: true
+  name: item
+  type: string
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+compatibility:
+  software:
+    general: supported
+  cloud:
+    pro: supported
+    essentials: supported
+complexity: O(k * n), where k is the number of hash functions and n is the number
+  of items
+description: Checks whether one or more items exist in a Bloom Filter
+group: bf
+hidden: false
+linkTitle: BF.MEXISTS
+module: Bloom
+railroad_diagram: /images/railroad/bf.mexists.svg
+since: 1.0.0
+stack_path: docs/data-types/probabilistic
+summary: Checks whether one or more items exist in a Bloom Filter
+syntax_fmt: BF.MEXISTS key item [item ...]
+title: BF.MEXISTS
+---
+Determines whether one or more items were added to a Bloom filter.
+
+This command is similar to [`BF.EXISTS`](/content/commands/bf.exists.md), except that more than one item can be checked.
+
+## Required arguments
+
+<details open><summary><code>key</code></summary>
+
+is key name for a Bloom filter.
+
+</details>
+
+<details open><summary><code>item...</code></summary>
+
+One or more items to check.
+</details>
+
+## Examples
+
+{{% redis-cli %}}
+redis> BF.MADD bf item1 item2
+1) (integer) 1
+2) (integer) 1
+redis> BF.MEXISTS bf item1 item2 item3
+1) (integer) 1
+2) (integer) 1
+3) (integer) 0
+{{% /redis-cli %}}
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="bf-mexists-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+One of the following:
+* An [array](/content/develop/reference/protocol-spec.md#arrays) of [integers](/content/develop/reference/protocol-spec.md#integers), where each element corresponds to an item in the request. A value of `1` means the item was probably already added to the filter. A value of `0` means the item was definitely not added, `key` does not exist, or `key` contains a value of the wrong type.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) if invalid arguments are passed.
+
+-tab-sep-
+
+One of the following:
+* An [array](/content/develop/reference/protocol-spec.md#arrays) of [booleans](/content/develop/reference/protocol-spec.md#booleans), where each element corresponds to an item in the request. A value of `true` means the item was probably already added to the filter. A value of `false` means the item was definitely not added, `key` does not exist, or `key` contains a value of the wrong type.
+* [Simple error reply](/content/develop/reference/protocol-spec.md#simple-errors) if invalid arguments are passed.
+
+{{< /multitabs >}}

@@ -1,0 +1,98 @@
+====================================
+$mergeObjects (accumulator operator)
+====================================
+
+.. meta::
+   :description: Use $mergeObjects as an accumulator in $group, $bucket, and $bucketAuto stages to combine the input documents from each group into a single merged document.
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Definition
+----------
+
+.. group:: $mergeObjects
+
+Returns a document created by combining the input documents
+for each group.
+
+The ``$mergeObjects`` accumulator is available in these stages:
+
+- :pipeline:`$bucket`
+- :pipeline:`$bucketAuto`
+- :pipeline:`$group`
+
+.. note:: Other Uses of ``$mergeObjects``
+
+   This page describes ``$mergeObjects`` when used as an
+   **accumulator**. Accumulators return an aggregated value
+   across a group of input documents.
+
+   You can also use the :expression:`$mergeObjects (expression)
+   <$mergeObjects>`, which merges an array of documents into a single
+   document.
+
+Syntax
+------
+
+.. code-block:: none
+   :copyable: false
+   :category: syntax example
+
+   { $mergeObjects: <expression> }
+
+The ``<expression>`` can be any valid :ref:`expression
+<aggregation-expressions>` that evaluates to a document.
+
+Behavior
+--------
+
+.. include:: /includes/expressions/mergeObjects/null-handling.rst
+
+.. include:: /includes/expressions/mergeObjects/field-overwrite.rst
+
+Example
+-------
+
+Create a ``movieReviews`` collection:
+
+.. literalinclude:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/mergeObjects/load-data.js
+   :language: javascript
+   :category: usage example
+
+Each movie has two documents:
+
+- One from filmCritic with ``rating`` and ``votes`` fields.
+- One from viewerVault with ``tomatometer`` and ``audienceScore``
+  fields.
+
+Because the two source documents have different field names,
+``$mergeObjects`` can combine them into a complete profile that includes
+all four fields.
+
+The following pipeline uses ``$mergeObjects`` in a
+:pipeline:`$group` stage to combine the review data from each
+source into a single document for each movie:
+
+.. io-code-block::
+   :copyable: true
+
+   .. input:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/mergeObjects/merge-ratings.js
+      :language: javascript
+      :category: usage example
+
+   .. output:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/mergeObjects/merge-ratings-output.sh
+      :visible: false
+      :language: javascript
+
+In the preceding pipeline:
+
+- :pipeline:`$group` groups documents by ``title`` and uses
+  ``$mergeObjects`` to merge the ``data`` sub-documents from
+  each source. Because the FilmCritic and ViewerVault documents
+  contain different field names, the merged result includes
+  all fields from both sources.
+- :pipeline:`$sort` sorts the results alphabetically by title.

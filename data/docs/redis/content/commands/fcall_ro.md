@@ -1,0 +1,123 @@
+---
+acl_categories:
+- '@slow'
+- '@scripting'
+arguments:
+- display_text: function
+  name: function
+  type: string
+- display_text: numkeys
+  name: numkeys
+  type: integer
+- display_text: key
+  key_spec_index: 0
+  multiple: true
+  name: key
+  optional: true
+  type: key
+- display_text: arg
+  multiple: true
+  name: arg
+  optional: true
+  type: string
+arity: -3
+categories:
+- docs
+- develop
+- stack
+- oss
+- rs
+- rc
+- oss
+- kubernetes
+- clients
+command_flags:
+- readonly
+- noscript
+- stale
+- skip_monitor
+- no_mandatory_keys
+- movablekeys
+compatibility:
+  software:
+    standard: supported
+    active_active: supported
+  cloud:
+    standard: supported
+    active_active: supported
+complexity: Depends on the function that is executed.
+description: Invokes a read-only function.
+group: scripting
+hidden: false
+key_specs:
+- RO: true
+  access: true
+  begin_search:
+    spec:
+      index: 2
+    type: index
+  find_keys:
+    spec:
+      firstkey: 1
+      keynumidx: 0
+      keystep: 1
+    type: keynum
+  notes: We cannot tell how the keys will be used so we assume the worst, RO and ACCESS
+linkTitle: FCALL_RO
+railroad_diagram: /images/railroad/fcall_ro.svg
+since: 7.0.0
+summary: Invokes a read-only function.
+syntax_fmt: FCALL_RO function numkeys [key [key ...]] [arg [arg ...]]
+title: FCALL_RO
+---
+This is a read-only variant of the [`FCALL`](/content/commands/fcall.md) command that cannot execute commands that modify data.
+
+For more information about when to use this command vs [`FCALL`](/content/commands/fcall.md), please refer to [Read-only scripts](/content/develop/programmability/_index.md#read-only_scripts).
+
+For more information please refer to [Introduction to Redis Functions](/content/develop/programmability/functions-intro.md).
+
+## Required arguments
+
+<details open><summary><code>function</code></summary>
+
+The name of the function to call. It must be a read-only function.
+
+</details>
+
+<details open><summary><code>numkeys</code></summary>
+
+The number of key names that follow. Arguments after the keys are passed as regular arguments.
+
+</details>
+
+## Optional arguments
+
+<details open><summary><code>key [key ...]</code></summary>
+
+The key names the function accesses, provided to it via the Lua `KEYS` global variable. There must be exactly `numkeys` of them.
+
+</details>
+
+<details open><summary><code>arg [arg ...]</code></summary>
+
+Additional arguments provided to the function via the Lua `ARGV` variable.
+
+</details>
+
+## Redis Software and Redis Cloud compatibility
+
+{{< command-compatibility >}}
+
+## Return information
+
+{{< multitabs id="fcall-ro-return-info" 
+    tab1="RESP2" 
+    tab2="RESP3" >}}
+
+The return value depends on the function that was executed.
+
+-tab-sep-
+
+The return value depends on the function that was executed.
+
+{{< /multitabs >}}

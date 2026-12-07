@@ -1,0 +1,168 @@
+===========================
+$sample (aggregation stage)
+===========================
+
+.. meta::
+   :description: Use the $sample aggregation stage to randomly select a specified number of documents from a MongoDB collection. Learn about the syntax, behavior, and usage.
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Definition
+----------
+
+.. pipeline:: $sample
+
+   Randomly selects the specified number of documents from the
+   input documents.
+
+   :pipeline:`$sample` stage syntax: 
+
+   .. code-block:: javascript
+
+      { $sample: { size: <positive integer N> } }
+
+   ``N`` is the number of documents to randomly select.
+   Set ``N`` to an integer greater than or equal to ``1``.
+
+Behavior
+--------
+
+Pseudo-Random Cursor Behavior
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If all of the following conditions are true, :pipeline:`$sample` uses a
+pseudo-random cursor to select the ``N`` documents:
+
+- :pipeline:`$sample` is the first stage of the pipeline.
+- ``N`` is less than 5% of the total documents in the collection.
+
+  .. note:: 
+
+     You can't configure the threshold that :pipeline:`$sample` uses to
+     determine when to scan the entire collection. The threshold is 5%.
+     If the size is greater than 5% of the total number of documents in
+     the collection, :pipeline:`$sample` performs a 
+     :ref:`top-k <sort-limit-results>` sort by a generated random value.
+     The top-k sort could spill to disk if the sample documents are
+     larger than 100 MB.
+
+- The collection contains more than 100 documents.
+
+The pseudo-random cursor doesn't guarantee a uniform random sample. It
+selects documents by descending the collection's internal B-tree
+structure at random, so the results can skew toward some parts of the
+collection. Skew is more likely when:
+
+- The documents in the collection aren't uniformly distributed, which
+  leads to an unbalanced tree structure.
+- The collection has a high number of deleted documents.
+- A high number of documents aren't visible to the cursor's
+  transaction.
+
+If your use case requires a uniform sample, avoid the pseudo-random
+cursor. To do so, run :pipeline:`$sample` after another stage, or set
+``N`` to more than 5% of the documents in the collection.
+
+Random Sort Behavior
+~~~~~~~~~~~~~~~~~~~~
+
+If any of the previous conditions are false, :pipeline:`$sample`:
+
+- Reads all documents that are output from a preceding aggregation
+  stage or a collection scan.
+- Performs a random sort to select ``N`` documents. Random sorts are
+  subject to the :ref:`sort memory restrictions <sort-memory-limit>`.
+
+  .. note::
+
+     :ref:`Views <views-landing-page>` are the result of aggregation
+     pipelines. When you use ``$sample`` on a view, MongoDB appends the stage
+     to the end of the view's aggregation pipeline syntax. Therefore, the
+     ``$sample`` stage on a view is never the first stage and always
+     results in a collection scan.
+
+Sharded Clusters
+~~~~~~~~~~~~~~~~
+
+If you use ``$sample`` in a :term:`sharded cluster`, each shard performs
+the sample operation independently. :binary:`~bin.mongos` samples
+the merged result of each shard's sample operation and returns the
+requested number of documents.
+
+Examples
+--------
+
+.. tabs-drivers::
+
+   .. tab::
+      :tabid: shell
+
+      .. include:: /includes/sample-data-usage-singular.rst
+
+      The following aggregation operation randomly selects ``3``
+      documents from the ``movies`` collection:
+
+      .. literalinclude:: /code-examples/tested/command-line/mongosh/aggregation/stages/sample/sample-movies.snippet.sample-movies.js
+         :language: javascript
+         :category: usage example
+
+      The operation returns three random documents.
+
+      .. seealso::
+      
+         :expression:`$rand (aggregation) <$rand>`
+
+   .. tab::
+      :tabid: csharp
+
+      .. sharedinclude:: dbx/csharp/aggregation/rst-files/method-intro.rst
+
+         .. replacement:: stage-name
+
+            ``$sample``
+
+         .. replacement:: method-name-and-link
+
+            `Sample() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Sample.html>`__
+
+         .. replacement:: stage-specific-info
+
+         .. replacement:: method-description
+
+            returns five random documents from the input collection:
+
+         .. replacement:: more-method-description
+
+      .. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/Sample.snippet.sample.cs
+         :language: csharp
+         :copyable: true
+         :category: usage example
+
+   .. tab::
+      :tabid: nodejs
+
+      .. include:: /includes/driver-examples/node/aggregation/stage-intro.rst
+
+         .. replacement:: stage-name
+
+            ``$sample`` 
+
+         .. replacement:: stage-specific-info
+         
+         .. replacement:: method-description
+
+            returns five random documents from the input collection
+
+         .. replacement:: more-method-description
+
+      .. literalinclude:: /includes/driver-examples/node/aggregation/examples.js
+         :start-after: //start sample
+         :end-before: //end sample
+         :language: javascript
+         :dedent: 2

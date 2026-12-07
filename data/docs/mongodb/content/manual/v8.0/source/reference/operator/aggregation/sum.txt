@@ -1,0 +1,104 @@
+===========================
+$sum (accumulator operator)
+===========================
+
+.. meta::
+   :description: Use the $sum accumulator operator to return the total of numeric values across a group of documents. Available in the $bucket, $bucketAuto, and $group aggregation pipeline stages.
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Definition
+----------
+
+.. group:: $sum
+
+Returns the collective sum of numeric values across a group of
+documents.
+
+The ``$sum`` accumulator is available in these stages:
+
+- :pipeline:`$bucket`
+- :pipeline:`$bucketAuto`
+- :pipeline:`$group`
+
+.. note:: Other Uses of ``$sum``
+
+   This page describes ``$sum`` when used as an **accumulator**.
+   Accumulators return an aggregated value like sum, maximum, or
+   minimum across a group of input documents.
+
+   You can also use ``$sum`` in these other contexts:
+
+   - :expression:`$sum (expression) <$sum>`, which returns the sum
+     of numeric values in an array.
+
+   - :window:`$sum (window function) <$sum>`, which is used in the
+     :pipeline:`$setWindowFields` stage to calculate the cumulative
+     sum of values in a window.
+
+Syntax
+------
+
+.. code-block:: javascript
+   :copyable: false
+   :category: syntax example
+
+   { $sum: <expression> }
+
+Behavior
+--------
+
+Result Type
+~~~~~~~~~~~
+
+.. include:: /includes/expressions/sum/result-type.rst
+
+Non-Numeric or Non-Existent Fields
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When you use ``$sum`` on a field that contains both numeric and
+non-numeric values, ``$sum`` ignores the non-numeric values and returns
+the sum of the numeric values.
+
+When you use ``$sum`` on a field that does not exist in any document in
+the collection, ``$sum`` returns ``0`` for that field.
+
+Example
+-------
+
+.. include:: /includes/sample-data-usage.rst
+
+The following example groups movies by content rating and returns
+the total number of IMDb votes for each group.
+
+.. io-code-block::
+   :copyable: true
+
+   .. input:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/sum/sum-group-example.js
+      :language: javascript
+      :category: usage example
+
+   .. output:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/sum/sum-group-example-output.sh
+      :visible: false
+      :language: javascript
+
+The preceding pipeline:
+
+- Uses :pipeline:`$match` to filter for movies with a ``rated``
+  value of ``G``, ``PG``, ``PG-13``, or ``R`` and an integer
+  IMDb vote count.
+- Uses :pipeline:`$group` to group movies by the ``rated`` field
+  and computes ``totalVotes`` using ``$sum`` on ``imdb.votes``.
+- Uses :pipeline:`$sort` to return results in alphabetical order
+  by content rating.
+
+Learn More
+----------
+
+- :ref:`accumulators-ref`
+- :group:`$count (aggregation accumulator) <$count>`
+- :ref:`agg-pipeline-limits`

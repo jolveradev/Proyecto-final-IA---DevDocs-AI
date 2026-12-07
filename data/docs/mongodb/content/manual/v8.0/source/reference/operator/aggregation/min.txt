@@ -1,0 +1,118 @@
+===========================
+$min (accumulator operator)
+===========================
+
+.. meta::
+   :description: Use the $min accumulator operator to return the minimum value across a group of documents. Available in the $bucket, $bucketAuto, and $group aggregation pipelinestages.
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+.. Substitution used in includes and in the body of this text
+.. |operatorName| replace:: ``$min``
+.. |operatorOrder| replace:: lowest
+
+Definition
+----------
+
+.. group:: $min
+
+Returns the minimum value across a group of documents.
+
+The ``$min`` accumulator is available in these stages:
+
+- :pipeline:`$bucket`
+- :pipeline:`$bucketAuto`
+- :pipeline:`$group`
+
+.. note:: Other Uses of ``$min``
+
+   This page describes ``$min`` when used as an **accumulator**.
+   Accumulators return an aggregated value like sum,
+   maximum, or minimum across a group of input documents.
+
+   You can also use ``$min`` in these other contexts:
+
+   - :expression:`$min (expression) <$min>`, which returns the
+     minimum value from an array.
+
+   - :window:`$min (window function) <$min>`, which is used in
+     the :pipeline:`$setWindowFields` stage to return the
+     minimum value from documents in a particular window.
+
+Syntax
+------
+
+.. code-block:: none
+   :copyable: false
+   :category: syntax example
+
+   { $min: <expression> }
+
+Behavior
+--------
+
+Result Type
+~~~~~~~~~~~
+
+.. include:: /includes/expressions/min/result-type.rst
+
+Null or Missing Values
+~~~~~~~~~~~~~~~~~~~~~~
+
+If some documents have a ``null`` value for the field or are
+missing the field, ``$min`` ignores them. It considers
+only the non-null and non-missing values.
+
+If **all** documents have a ``null`` value for the field or are
+missing the field, ``$min`` returns ``null``.
+
+Array Operand
+~~~~~~~~~~~~~
+
+In the :pipeline:`$group` stage, if the expression resolves to
+an array, ``$min`` does not traverse the array. It
+compares the array as a whole.
+
+Equal Values
+~~~~~~~~~~~~
+
+.. include:: /includes/aggregate-max-min-equal-values.rst
+
+Example
+-------
+
+.. include:: /includes/sample-data-usage.rst
+
+Use $min in a $group Stage
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following example groups movies by MPAA rating and
+returns the lowest IMDb rating for each group.
+
+.. io-code-block::
+   :copyable: true
+
+   .. input:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/min/min-group-example.js
+      :language: shell
+      :category: syntax example
+
+   .. output:: /code-examples/tested/command-line/mongosh/aggregation/accumulators/min/min-group-example-output.sh
+      :visible: false
+      :language: shell
+
+The preceding pipeline:
+
+- Uses :pipeline:`$match` to filter for movies with a
+  ``rated`` value of ``G``, ``PG``, ``PG-13``, or ``R``
+  and a numeric IMDb rating.
+- Uses :pipeline:`$group` to group movies by the ``rated``
+  field and computes ``lowestRating`` using ``$min`` on
+  ``imdb.rating``.
+- Uses :pipeline:`$sort` to return the results in
+  alphabetical order by content rating.
