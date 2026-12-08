@@ -275,6 +275,12 @@ licencia de este repositorio**. Consulta
 
 ---
 
+## Demostración del programa
+
+Video demostrativo del funcionamiento de DevDocs AI.
+
+[![Demostración de DevDocs AI](https://img.youtube.com/vi/39wKVdHmP8c/0.jpg)](https://www.youtube.com/watch?v=39wKVdHmP8c)
+
 ## Equipo
 
 | Integrante | 
